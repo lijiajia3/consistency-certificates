@@ -30,9 +30,14 @@ final manual outcomes.
 All 37 uniquely aligned rows contained at least one gold-measured error. In 36
 rows, the emitted relation was absent from the gold labels. In the remaining
 row, the relation was present but the model assigned the wrong type to the tail
-entity. This 37/37 result applies only to the manually resolvable part of the
-stratified sample and is not merged into the automated 2,547/2,547 same-corpus
-tally.
+entity. Independent blinded review of all 67 rows by Annotator 2 (Qingjie Hou)
+is recorded in `gold_id_manual_audit_67_dual.xlsx` / `.csv` (verified by
+`code/analyze_dual_audit_67.py`: 59/67 three-class agreement, $\kappa=0.776$;
+61/67 binary resolvability, $\kappa=0.819$; 32/34 raw blinded exact-ID match,
+33/34 after clerical fixes on rows 45 and 47; 34/34 jointly resolved rows
+contain a gold-measured error). This diagnostic applies only to the manually
+resolvable part of the stratified sample and is not merged into the automated
+2,542/2,542 same-corpus tally.
 
 Representative unmatched endpoints include `50 states`, `VFL/AFL clubs`,
 `polish invaders`, `U.S. energy policies`, `professional soccer players`, `12
@@ -49,11 +54,11 @@ incompatible cluster uses.
 
 ## Quantified selection effect
 
-The excluded share is 222/2,769 (8.0%) overall, but it is not uniform. It ranges
-from 5.2% to 11.6% by model and from 0% to 25.0% by relation. P17 (2/8), P527
-(71/292), and P569 (4/19) have the largest observed rates at 25.0%, 24.3%, and
+The excluded share is 222/2,764 (8.0%) overall, but it is not uniform. It ranges
+from 5.2% to 11.7% by model and from 0% to 25.0% by relation. P17 (2/8), P527
+(71/290), and P569 (4/19) have the largest observed rates at 25.0%, 24.5%, and
 21.1%. Excluded violations come from outputs containing 17.0 relations on
-average, compared with 15.6 for retained violations. Exact stratum counts and
+average, compared with 15.7 for retained violations. Exact stratum counts and
 rates are in `alignment_selection_effect.csv`.
 
 ## Consequence for retrospective validation
@@ -65,6 +70,6 @@ the gold-free lower bound do not use this alignment layer; only retrospective
 validation, taxonomy, and tightness analyses do. The checkable tally is not
 extrapolated to excluded cases. The separate strict gold-ID-anchored ablation
 checks only emitted names with one exact annotated-cluster match
-(1,961/1,961 same-corpus validations). The completed 67-row workbook provides
-the author-verified sample evidence. The separate 222-row worksheet remains
+(1,956/1,956 same-corpus validations). The completed 67-row dual-annotator
+workbook (`gold_id_manual_audit_67_dual.xlsx`) provides the blinded sample evidence. The separate 222-row worksheet remains
 available for an optional full adjudication and is not presented as completed.

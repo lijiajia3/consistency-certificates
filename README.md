@@ -74,7 +74,7 @@ Evaluation runs on **297 Re-DocRED documents** on which all four usable extracto
 structured output under the unified declared-schema parser (`is_valid_extraction` in `code/common.py`, shared identically by `code/audit_output.py` and all evaluation scripts). Both the CLI and all scripts abstain on malformed/truncated outputs and on relations touching entity names emitted with multiple conflicting types (8 entity-name instances across 8 document–model pairs spanning 4 distinct documents; entity-order reversal verified invariant across all 1,498 valid Re-DocRED document–model pairs and all 150 SciERC documents). DeepSeek-V3 was re-queried over the full 300-document dev split (299 valid outputs, one truncated empty).
 
 The Qwen2.5-7B release contains 247 cache entries: 2 valid outputs (0.8%), 111 explicit error records,
-109 length-truncated empty records, and 25 malformed records lacking valid `entities`/`relations` entries. The remaining 53 planned indices (in 244–299, with indices 246, 248, and 251 still present) have no
+109 length-truncated empty records, 23 missing or malformed arrays, and 2 outputs with both arrays present but no valid typed entities or recognized relation objects. The remaining 53 planned indices (in 244–299, with indices 246, 248, and 251 still present) have no
 cache file and are excluded from the valid-output denominator. Their status is recorded in
 `result/revision/qwen7b_output_accounting.csv`. Across the four primary models, 2,764 empirical
 violation records induce 2,750 unique conflict hyperedges after 14 exact duplicate records across 10 document–model pairs are deduplicated.

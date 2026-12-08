@@ -37,14 +37,39 @@ FUNCTIONAL = {"P569", "P570", "P571", "P577", "P19", "P20"}
 
 
 def norm(s):
-    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+    if not isinstance(s, str):
+        return ""
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def _valid_entity_entry(e):
+    return (
+        isinstance(e, dict)
+        and isinstance(e.get("name"), str)
+        and bool(norm(e["name"]))
+        and isinstance(e.get("type"), str)
+        and e["type"] in TYPES
+    )
+
+
+def _valid_relation_entry(r):
+    return (
+        isinstance(r, dict)
+        and isinstance(r.get("relation"), str)
+        and bool(NAME2PID.get(r["relation"]))
+        and isinstance(r.get("head"), str)
+        and bool(norm(r["head"]))
+        and isinstance(r.get("tail"), str)
+        and bool(norm(r["tail"]))
+    )
 
 
 def is_valid_extraction(ext):
     """Unified declared-schema validity predicate shared by all evaluations and audit_output.py.
 
     Requires a non-error, non-truncated JSON object containing both 'entities' and
-    'relations' arrays, with at least one valid typed entity or emitted relation.
+    'relations' arrays, with at least one valid typed entity or valid recognized-PID
+    relation object (string head, tail, and relation).
     """
     if not isinstance(ext, dict) or ext.get("_error") or ext.get("_finish") == "length":
         return False
@@ -52,17 +77,8 @@ def is_valid_extraction(ext):
     relations = ext.get("relations")
     if not isinstance(entities, list) or not isinstance(relations, list):
         return False
-    has_valid_entity = any(
-        isinstance(e, dict) and e.get("type") in TYPES and e.get("name")
-        for e in entities
-    )
-    has_valid_relation = any(
-        isinstance(r, dict)
-        and NAME2PID.get(r.get("relation"))
-        and r.get("head")
-        and r.get("tail")
-        for r in relations
-    )
+    has_valid_entity = any(_valid_entity_entry(e) for e in entities)
+    has_valid_relation = any(_valid_relation_entry(r) for r in relations)
     return bool(has_valid_entity or has_valid_relation)
 
 
@@ -76,10 +92,9 @@ def extract_entity_types(ext):
     """
     observed = {}
     for entity in ext.get("entities", []):
-        if isinstance(entity, dict) and entity.get("type") in TYPES and entity.get("name"):
+        if _valid_entity_entry(entity):
             name = norm(entity["name"])
-            if name:
-                observed.setdefault(name, set()).add(entity["type"])
+            observed.setdefault(name, set()).add(entity["type"])
     unique_types = {name: next(iter(types)) for name, types in observed.items() if len(types) == 1}
     ambiguous_types = {name: sorted(types) for name, types in observed.items() if len(types) > 1}
     return unique_types, ambiguous_types
@@ -200,10 +215,9 @@ def gold_error_records(ext, d):
             })
 
     relations = {
-        (norm(relation.get("head")), NAME2PID.get(relation.get("relation")),
-         norm(relation.get("tail")))
+        (norm(relation["head"]), NAME2PID[relation["relation"]], norm(relation["tail"]))
         for relation in ext.get("relations", [])
-        if isinstance(relation, dict) and NAME2PID.get(relation.get("relation"))
+        if _valid_relation_entry(relation)
     }
     gold_relations = gold_relation_ids(d)
     relation_checkable = relation_uncheckable = 0
@@ -250,11 +264,11 @@ def find_violations(ext, sigs, constraint="empirical"):
     etype, _ = extract_entity_types(ext)
     out = []
     for rel in ext.get("relations", []):
-        if not isinstance(rel, dict):
+        if not _valid_relation_entry(rel):
             continue
-        pid = NAME2PID.get(rel.get("relation"))
-        h, t = norm(rel.get("head")), norm(rel.get("tail"))
-        if not pid or h not in etype or t not in etype:
+        pid = NAME2PID[rel["relation"]]
+        h, t = norm(rel["head"]), norm(rel["tail"])
+        if h not in etype or t not in etype:
             continue
         if constraint == "definitional":
             if pid not in DEFINITIONAL:
@@ -276,11 +290,11 @@ def find_functional_violations(ext):
     from collections import defaultdict
     hr = defaultdict(lambda: defaultdict(set))
     for rel in ext.get("relations", []):
-        if not isinstance(rel, dict):
+        if not _valid_relation_entry(rel):
             continue
-        pid = NAME2PID.get(rel.get("relation"))
-        if pid in FUNCTIONAL and rel.get("head") and rel.get("tail"):
-            hr[norm(rel.get("head"))][pid].add(norm(rel.get("tail")))
+        pid = NAME2PID[rel["relation"]]
+        if pid in FUNCTIONAL:
+            hr[norm(rel["head"])][pid].add(norm(rel["tail"]))
     out = []
     for h, rels in hr.items():
         for pid, tails in rels.items():

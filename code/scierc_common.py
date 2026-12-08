@@ -46,7 +46,9 @@ def build_prompt(text: str) -> str:
 
 
 def relation_label(value) -> str | None:
-    key = re.sub(r"[^a-z]", "", str(value or "").lower())
+    if not isinstance(value, str):
+        return None
+    key = re.sub(r"[^a-z]", "", value.lower())
     return RELATION_LOOKUP.get(key)
 
 
@@ -147,10 +149,15 @@ def derive_signatures(docs: list[dict]) -> dict[str, set[tuple[str, str]]]:
 def extract_scierc_entity_types(extraction: dict) -> tuple[dict[str, str], dict[str, list[str]]]:
     observed: dict[str, set[str]] = defaultdict(set)
     for entity in extraction.get("entities", []):
-        if isinstance(entity, dict) and entity.get("name") and entity.get("type") in SCIERC_TYPES:
-            name = norm(entity.get("name"))
+        if (
+            isinstance(entity, dict)
+            and isinstance(entity.get("name"), str)
+            and isinstance(entity.get("type"), str)
+            and entity["type"] in SCIERC_TYPES
+        ):
+            name = norm(entity["name"])
             if name:
-                observed[name].add(entity.get("type"))
+                observed[name].add(entity["type"])
     unique_types = {name: next(iter(types)) for name, types in observed.items() if len(types) == 1}
     ambiguous = {name: sorted(types) for name, types in observed.items() if len(types) > 1}
     return unique_types, ambiguous
@@ -162,14 +169,21 @@ def is_valid_scierc_extraction(extraction) -> bool:
     if not isinstance(extraction.get("entities"), list) or not isinstance(extraction.get("relations"), list):
         return False
     has_valid_entity = any(
-        isinstance(e, dict) and e.get("name") and e.get("type") in SCIERC_TYPES
+        isinstance(e, dict)
+        and isinstance(e.get("name"), str)
+        and bool(norm(e["name"]))
+        and isinstance(e.get("type"), str)
+        and e["type"] in SCIERC_TYPES
         for e in extraction["entities"]
     )
     has_valid_relation = any(
         isinstance(r, dict)
-        and relation_label(r.get("relation"))
-        and r.get("head")
-        and r.get("tail")
+        and isinstance(r.get("relation"), str)
+        and bool(relation_label(r["relation"]))
+        and isinstance(r.get("head"), str)
+        and bool(norm(r["head"]))
+        and isinstance(r.get("tail"), str)
+        and bool(norm(r["tail"]))
         for r in extraction["relations"]
     )
     return bool(has_valid_entity or has_valid_relation)

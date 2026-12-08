@@ -4,7 +4,7 @@
 - In-source empirical audit: 2542/2542 sound after cluster-ID alignment.
 - Submitted heuristic left 188 violations uncheckable; the ambiguity-aware cluster-ID audit conservatively leaves 222 uncheckable.
 - Hold-out/schema-only disagreement cases after cluster-ID alignment: 6/46.
-- Qwen2.5-7B cache accounting: 247 entries (15 valid, 111 explicit error records, 121 otherwise unusable) and 53 absent entries; absent entries are excluded from the valid-output denominator.
+- Qwen2.5-7B cache accounting: 247 entries (2 valid, 111 explicit error records, 134 other unusable) and 53 absent entries; absent entries are excluded from the valid-output denominator.
 
 ## Per-model certificate and tightness
 

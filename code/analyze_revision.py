@@ -740,6 +740,13 @@ def main() -> None:
         json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8"
     )
 
+    q7_counts = summary["qwen7b_output_accounting"]
+    q7_valid = q7_counts.get("valid", 0)
+    q7_err = q7_counts.get("cached_error", 0)
+    q7_absent = q7_counts.get("absent", 0)
+    q7_other = q7_counts.get("cached_unusable", 0)
+    q7_present = q7_valid + q7_err + q7_other
+
     report = [
         "# Reviewer 2 revision analysis",
         "",
@@ -749,8 +756,8 @@ def main() -> None:
         f"- Submitted heuristic left {legacy_uncheckable} violations uncheckable; the ambiguity-aware "
         f"cluster-ID audit conservatively leaves {cluster_uncheckable} uncheckable.",
         f"- Hold-out/schema-only disagreement cases after cluster-ID alignment: {holdout_unsound}/{schema_unsound}.",
-        "- Qwen2.5-7B cache accounting: 247 entries (15 valid, 111 explicit error records, "
-        "121 otherwise unusable) and 53 absent entries; absent entries are excluded from the "
+        f"- Qwen2.5-7B cache accounting: {q7_present} entries ({q7_valid} valid, {q7_err} explicit error records, "
+        f"{q7_other} other unusable) and {q7_absent} absent entries; absent entries are excluded from the "
         "valid-output denominator.",
         "",
         "## Per-model certificate and tightness",

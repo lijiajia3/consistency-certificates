@@ -149,8 +149,11 @@ def audit(extraction: dict[str, Any], selected: str) -> dict[str, Any]:
         1
         for rel in extraction.get("relations", [])
         if isinstance(rel, dict)
-        and NAME2PID.get(rel.get("relation"))
-        and (norm(rel.get("head")) in ambiguous_entities or norm(rel.get("tail")) in ambiguous_entities)
+        and isinstance(rel.get("relation"), str)
+        and NAME2PID.get(rel["relation"])
+        and isinstance(rel.get("head"), str)
+        and isinstance(rel.get("tail"), str)
+        and (norm(rel["head"]) in ambiguous_entities or norm(rel["tail"]) in ambiguous_entities)
     )
 
     exploratory_count = sum(
