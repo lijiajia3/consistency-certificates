@@ -37,6 +37,8 @@ ANALYSIS_TASKS = (
     ("gold_id_anchor", "ablation_gold_ids.py", ()),
     ("candidate_family_screen", "screen_constraint_families.py", ()),
     ("transversal_sensitivity", "analyze_transversal.py", ()),
+    ("round2_analyses", "analyze_round2.py", ()),
+    ("dual_audit_67", "analyze_dual_audit_67.py", ()),
 )
 
 EXPECTED_MARKERS = {
@@ -52,6 +54,9 @@ EXPECTED_MARKERS = {
     "gold_id_anchor": ("'exact_unique_checkable': 2726", "'exact_unique_validated': 2720"),
     "candidate_family_screen": ("'relation': 'ALL'", "'certified_gain': 0"),
     "transversal_sensitivity": ("ALL,1188,1163,1163,0,0",),
+    "round2_analyses": ("ROUND2_ANALYSIS_OK",),
+    "dual_audit_67": ("DUAL_AUDIT_67_OK",),
+    "round2_figures": ("UPDATED_F8_F9_OK",),
 }
 
 FIGURE_NAMES = (
@@ -180,7 +185,7 @@ def run_task(
     return {
         "name": name,
         "script": f"code/{script}",
-        "command": command,
+        "command": ["python3", f"code/{script}", *script_args],
         "return_code": process.returncode,
         "elapsed_seconds": round(elapsed, 3),
         "log": str(log_path.relative_to(ROOT)),
@@ -196,6 +201,7 @@ def main() -> None:
     tasks = list(ANALYSIS_TASKS)
     if not args.skip_figures:
         tasks.append(("publication_figures", "make_figures_pub.py", ()))
+        tasks.append(("round2_figures", "update_round2_figures.py", ()))
 
     print("Consistency Certificates: offline reproduction")
     print(f"repository: {ROOT}")
@@ -214,7 +220,7 @@ def main() -> None:
     manifest = {
         "status": "PASS",
         "offline": True,
-        "repository": str(ROOT),
+        "repository": ".",
         "python": sys.version,
         "platform": platform.platform(),
         "dependencies": installed_versions(),

@@ -1,157 +1,224 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650">
-  <style>
-    text { font-family:'Times New Roman',Times,'Liberation Serif',serif; fill:#111111; }
-    .section { font-size:19px; font-weight:700; letter-spacing:.35px; }
-    .head { font-size:17px; font-weight:700; }
-    .label { font-size:15px; font-weight:700; }
-    .body { font-size:14px; }
-    .small { font-size:12.5px; }
-    .math { font-size:18px; font-style:italic; }
-  </style>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns="http://www.w3.org/2000/svg" width="180mm" height="91.28571429mm" viewBox="0 0 1400 710" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">From black-box extraction to a conditional error lower bound</title>
+  <desc id="description">Schema violations from one decode give three vertex-disjoint conflict hyperedges and certify a conditional lower bound of three errors.</desc>
   <defs>
-    <marker id="blue-arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0,0 9,3.5 0,7" fill="#2d63b8"/>
-    </marker>
-    <marker id="orange-arrow" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
-      <polygon points="0,0 9,3.5 0,7" fill="#e56b21"/>
-    </marker>
+    <linearGradient id="deck" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F8FB" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="field" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7F9FC" />
+      <stop offset="66%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <linearGradient id="sheet" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E8EFF6" />
+    </linearGradient>
+    <linearGradient id="certificate" x1="0%" y1="0%" x2="95%" y2="100%">
+      <stop offset="0%" stop-color="#FDF5EE" />
+      <stop offset="100%" stop-color="#F7E7D9" />
+    </linearGradient>
   </defs>
-  <rect data-graph-role="background" width="1200" height="650" fill="#ffffff"/>
-  <text x="600" y="27" text-anchor="middle" class="section">BLACK-BOX EXTRACTION</text>
-  <rect data-graph-role="container" x="18" y="38" width="1164" height="158" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-  <rect data-graph-role="node" x="38" y="60" width="190" height="112" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
-  <rect x="38" y="60" width="190" height="27" fill="#edf3fb" stroke="#222222" stroke-width="1.1"/>
-  <text x="133" y="79" text-anchor="middle" class="label">Input document</text>
-  <path d="M68,101 H106 L118,113 V153 H68 Z" fill="#ffffff" stroke="#555555" stroke-width="1.1"/>
-  <path d="M106,101 V113 H118" fill="none" stroke="#555555" stroke-width="1.1"/>
-  <line x1="78" y1="121" x2="106" y2="121" stroke="#777777"/>
-  <line x1="78" y1="131" x2="106" y2="131" stroke="#777777"/>
-  <line x1="78" y1="141" x2="99" y2="141" stroke="#777777"/>
-  <text x="136" y="120" class="body">unlabelled text</text>
-  <text x="136" y="143" class="small" fill="#555555">no gold annotations</text>
-  <line data-graph-role="edge" x1="228" y1="116" x2="307" y2="116" stroke="#2d63b8" stroke-width="2.2" marker-end="url(#blue-arrow)"/>
-  <polygon points="307,116 297,111 297,121" fill="#2d63b8"/>
-  <text x="267" y="105" text-anchor="middle" class="small" fill="#2d63b8">prompt</text>
-  <rect data-graph-role="node" x="316" y="60" width="212" height="112" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
-  <rect x="316" y="60" width="212" height="27" fill="#edf3fb" stroke="#222222" stroke-width="1.1"/>
-  <text x="422" y="79" text-anchor="middle" class="label">Black-box LLM</text>
-  <rect x="350" y="102" width="144" height="37" fill="#222222" stroke="#222222"/>
-  <text x="422" y="126" text-anchor="middle" font-size="15" font-weight="700" style="fill:#ffffff">ONE DECODE</text>
-  <text x="422" y="157" text-anchor="middle" class="small" fill="#555555">no logits or internals</text>
-  <line data-graph-role="edge" x1="528" y1="116" x2="607" y2="116" stroke="#2d63b8" stroke-width="2.2" marker-end="url(#blue-arrow)"/>
-  <polygon points="607,116 597,111 597,121" fill="#2d63b8"/>
-  <text x="567" y="105" text-anchor="middle" class="small" fill="#2d63b8">extract</text>
-  <rect data-graph-role="node" x="616" y="60" width="546" height="112" fill="#ffffff" stroke="#222222" stroke-width="1.3"/>
-  <rect x="616" y="60" width="546" height="27" fill="#edf3fb" stroke="#222222" stroke-width="1.1"/>
-  <text x="889" y="79" text-anchor="middle" class="label">Typed extraction</text>
-  <text x="636" y="109" class="body"><tspan font-weight="700">Entities:</tspan> Olympics:MISC, Mediaș:LOC, medal:MISC, China:LOC,</text>
-  <text x="700" y="130" class="body">IOC:ORG, 1894:TIME</text>
-  <text x="636" y="155" class="body"><tspan font-weight="700">Relations:</tspan> located-in, capital-of, date-of-birth, …</text>
-  <path data-graph-role="edge" d="M889,172 V211 H276 V232" fill="none" stroke="#2d63b8" stroke-width="2.2" marker-end="url(#blue-arrow)"/>
-  <polygon points="276,232 271,222 281,222" fill="#2d63b8"/>
-  <rect data-graph-role="container" x="18" y="232" width="516" height="398" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-  <rect x="18" y="232" width="516" height="34" fill="#edf3fb" stroke="#222222" stroke-width="1.1"/>
-  <text x="276" y="255" text-anchor="middle" class="head">(a) TYPE-SIGNATURE CHECK</text>
-  <text x="276" y="286" text-anchor="middle" class="small">Hard schema signatures are checked against the emitted types</text>
-  <rect data-graph-role="node" x="42" y="310" width="132" height="54" fill="#ffffff" stroke="#e56b21" stroke-width="2.0"/>
-  <text x="108" y="332" text-anchor="middle" class="label">Olympics</text>
-  <text x="108" y="352" text-anchor="middle" class="small" fill="#e56b21">[MISC]</text>
-  <rect data-graph-role="node" x="378" y="310" width="132" height="54" fill="#ffffff" stroke="#333333" stroke-width="1.2"/>
-  <text x="444" y="332" text-anchor="middle" class="label">Mediaș</text>
-  <text x="444" y="352" text-anchor="middle" class="small" fill="#333333">[LOC]</text>
-  <line data-graph-role="edge" x1="174" y1="337" x2="369" y2="337" stroke="#e56b21" stroke-width="2.1" marker-end="url(#orange-arrow)"/>
-  <polygon points="369,337 359,332 359,342" fill="#e56b21"/>
-  <rect x="205" y="320" width="132" height="23" fill="#ffffff"/>
-  <text x="271" y="337" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b74c13">×  located-in</text>
-  <rect data-graph-role="node" x="42" y="405" width="132" height="54" fill="#ffffff" stroke="#e56b21" stroke-width="2.0"/>
-  <text x="108" y="427" text-anchor="middle" class="label">medal</text>
-  <text x="108" y="447" text-anchor="middle" class="small" fill="#e56b21">[MISC]</text>
-  <rect data-graph-role="node" x="378" y="405" width="132" height="54" fill="#ffffff" stroke="#333333" stroke-width="1.2"/>
-  <text x="444" y="427" text-anchor="middle" class="label">China</text>
-  <text x="444" y="447" text-anchor="middle" class="small" fill="#333333">[LOC]</text>
-  <line data-graph-role="edge" x1="174" y1="432" x2="369" y2="432" stroke="#e56b21" stroke-width="2.1" marker-end="url(#orange-arrow)"/>
-  <polygon points="369,432 359,427 359,437" fill="#e56b21"/>
-  <rect x="205" y="415" width="132" height="23" fill="#ffffff"/>
-  <text x="271" y="432" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b74c13">×  capital-of</text>
-  <rect data-graph-role="node" x="42" y="500" width="132" height="54" fill="#ffffff" stroke="#e56b21" stroke-width="2.0"/>
-  <text x="108" y="522" text-anchor="middle" class="label">IOC</text>
-  <text x="108" y="542" text-anchor="middle" class="small" fill="#e56b21">[ORG]</text>
-  <rect data-graph-role="node" x="378" y="500" width="132" height="54" fill="#ffffff" stroke="#333333" stroke-width="1.2"/>
-  <text x="444" y="522" text-anchor="middle" class="label">1894</text>
-  <text x="444" y="542" text-anchor="middle" class="small" fill="#333333">[TIME]</text>
-  <line data-graph-role="edge" x1="174" y1="527" x2="369" y2="527" stroke="#e56b21" stroke-width="2.1" marker-end="url(#orange-arrow)"/>
-  <polygon points="369,527 359,522 359,532" fill="#e56b21"/>
-  <rect x="205" y="510" width="132" height="23" fill="#ffffff"/>
-  <text x="271" y="527" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b74c13">×  date-of-birth</text>
-  <line x1="42" y1="584" x2="73" y2="584" stroke="#e56b21" stroke-width="2.1"/>
-  <text x="82" y="589" class="small" fill="#b74c13">schema violation</text>
-  <text x="509" y="611" text-anchor="end" class="small" font-style="italic">3 violated constraints</text>
-  <line data-graph-role="edge" x1="534" y1="431" x2="558" y2="431" stroke="#2d63b8" stroke-width="2.2" marker-end="url(#blue-arrow)"/>
-  <polygon points="558,431 548,426 548,436" fill="#2d63b8"/>
-  <rect data-graph-role="container" x="562" y="232" width="336" height="398" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-  <rect x="562" y="232" width="336" height="34" fill="#edf3fb" stroke="#222222" stroke-width="1.1"/>
-  <text x="730" y="255" text-anchor="middle" class="head">(b) HYPEREDGE PACKING</text>
-  <text x="730" y="283" text-anchor="middle" class="small">Each enclosure is a conflict hyperedge;</text>
-  <text x="730" y="299" text-anchor="middle" class="small">at least one enclosed item must be wrong</text>
-  <rect data-graph-role="container" x="577" y="307" width="86" height="212" fill="#f7faff" stroke="#7fa3d8" stroke-width="1.1"/>
-  <line data-graph-role="edge" x1="620" y1="370" x2="620" y2="392" stroke="#e56b21" stroke-width="2.5"/>
-  <line data-graph-role="edge" x1="620" y1="428" x2="620" y2="450" stroke="#e56b21" stroke-width="2.5"/>
-  <circle data-graph-role="node" cx="620" cy="352" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <circle data-graph-role="node" cx="620" cy="410" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <circle data-graph-role="node" cx="620" cy="468" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <text x="620" y="357" text-anchor="middle" class="label">H<tspan baseline-shift="sub" font-size="10">1</tspan></text>
-  <text x="620" y="415" text-anchor="middle" class="label">T<tspan baseline-shift="sub" font-size="10">1</tspan></text>
-  <text x="620" y="473" text-anchor="middle" class="label">R<tspan baseline-shift="sub" font-size="10">1</tspan></text>
-  <text x="620" y="323" text-anchor="middle" class="small">Olympics</text>
-  <text x="620" y="506" text-anchor="middle" class="small">located-in</text>
-  <rect data-graph-role="container" x="687" y="307" width="86" height="212" fill="#f7faff" stroke="#7fa3d8" stroke-width="1.1"/>
-  <line data-graph-role="edge" x1="730" y1="370" x2="730" y2="392" stroke="#e56b21" stroke-width="2.5"/>
-  <line data-graph-role="edge" x1="730" y1="428" x2="730" y2="450" stroke="#e56b21" stroke-width="2.5"/>
-  <circle data-graph-role="node" cx="730" cy="352" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <circle data-graph-role="node" cx="730" cy="410" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <circle data-graph-role="node" cx="730" cy="468" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <text x="730" y="357" text-anchor="middle" class="label">H<tspan baseline-shift="sub" font-size="10">2</tspan></text>
-  <text x="730" y="415" text-anchor="middle" class="label">T<tspan baseline-shift="sub" font-size="10">2</tspan></text>
-  <text x="730" y="473" text-anchor="middle" class="label">R<tspan baseline-shift="sub" font-size="10">2</tspan></text>
-  <text x="730" y="323" text-anchor="middle" class="small">medal</text>
-  <text x="730" y="506" text-anchor="middle" class="small">capital-of</text>
-  <rect data-graph-role="container" x="797" y="307" width="86" height="212" fill="#f7faff" stroke="#7fa3d8" stroke-width="1.1"/>
-  <line data-graph-role="edge" x1="840" y1="370" x2="840" y2="392" stroke="#e56b21" stroke-width="2.5"/>
-  <line data-graph-role="edge" x1="840" y1="428" x2="840" y2="450" stroke="#e56b21" stroke-width="2.5"/>
-  <circle data-graph-role="node" cx="840" cy="352" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <circle data-graph-role="node" cx="840" cy="410" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <circle data-graph-role="node" cx="840" cy="468" r="16" fill="#ffffff" stroke="#333333" stroke-width="1.4"/>
-  <text x="840" y="357" text-anchor="middle" class="label">H<tspan baseline-shift="sub" font-size="10">3</tspan></text>
-  <text x="840" y="415" text-anchor="middle" class="label">T<tspan baseline-shift="sub" font-size="10">3</tspan></text>
-  <text x="840" y="473" text-anchor="middle" class="label">R<tspan baseline-shift="sub" font-size="10">3</tspan></text>
-  <text x="840" y="323" text-anchor="middle" class="small">IOC</text>
-  <text x="840" y="506" text-anchor="middle" class="small">date-of-birth</text>
-  <path d="M588,540 V552 H872 V540" fill="none" stroke="#2d63b8" stroke-width="1.6"/>
-  <text x="730" y="577" text-anchor="middle" class="math">maximum disjoint packing  |M| = 3</text>
-  <text x="730" y="605" text-anchor="middle" class="small" fill="#2d63b8">three vertex-disjoint conflict hyperedges</text>
-  <line data-graph-role="edge" x1="898" y1="431" x2="922" y2="431" stroke="#2d63b8" stroke-width="2.2" marker-end="url(#blue-arrow)"/>
-  <polygon points="922,431 912,426 912,436" fill="#2d63b8"/>
-  <rect data-graph-role="container" x="926" y="232" width="256" height="398" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
-  <rect x="926" y="232" width="256" height="34" fill="#edf3fb" stroke="#222222" stroke-width="1.1"/>
-  <text x="1054" y="255" text-anchor="middle" class="head">(c) CERTIFICATE</text>
-  <text x="1054" y="291" text-anchor="middle" class="math">|M| ≤ #errors</text>
-  <line x1="950" y1="306" x2="1158" y2="306" stroke="#777777" stroke-width="1"/>
-  <rect data-graph-role="node" x="949" y="325" width="210" height="76" fill="#fff4ed" stroke="#e56b21" stroke-width="2"/>
-  <text x="1054" y="350" text-anchor="middle" class="small" fill="#b74c13">CONDITIONAL LOWER BOUND</text>
-  <text x="1054" y="383" text-anchor="middle" font-size="25" font-weight="700" fill="#b74c13">#errors ≥ 3</text>
-  <rect x="949" y="424" width="210" height="52" fill="#f7faff" stroke="#7fa3d8" stroke-width="1.1"/>
-  <rect x="949" y="424" width="28" height="52" fill="#2d63b8"/>
-  <path d="M956,451 l5,5 l9,-12" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="988" y="445" class="label">Sound</text>
-  <text x="988" y="465" class="small" fill="#555555">every flagged set has an error</text>
-  <rect x="949" y="487" width="210" height="52" fill="#f7faff" stroke="#7fa3d8" stroke-width="1.1"/>
-  <rect x="949" y="487" width="28" height="52" fill="#2d63b8"/>
-  <path d="M956,514 l5,5 l9,-12" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="988" y="508" class="label">Gold-free</text>
-  <text x="988" y="528" class="small" fill="#555555">no labels or reference output</text>
-  <rect x="949" y="550" width="210" height="52" fill="#f7faff" stroke="#7fa3d8" stroke-width="1.1"/>
-  <rect x="949" y="550" width="28" height="52" fill="#2d63b8"/>
-  <path d="M956,577 l5,5 l9,-12" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="988" y="571" class="label">Single pass</text>
-  <text x="988" y="591" class="small" fill="#555555">one deterministic decode</text>
+  <rect x="0" y="0" width="1400" height="710" rx="0" fill="#FFFFFF" id="page" />
+  <g id="black-box-extraction" inkscape:groupmode="layer" inkscape:label="Black-box extraction">
+    <rect x="26" y="19" width="1348" height="176" rx="0" fill="url(#deck)" />
+    <text x="49" y="50" font-size="26.5" font-weight="700" fill="#1E293B" text-anchor="start" letter-spacing="1.1">BLACK-BOX EXTRACTION</text>
+    <g id="input-document">
+      <path d="M 55.000,190.000 L 67.000,182.800 L 172.000,182.800 L 160.000,190.000 Z" fill="#EAF1F7" stroke="#B6CADD" stroke-width="1.25" stroke-linejoin="round" />
+      <path d="M 160.000,190.000 L 172.000,182.800 L 172.000,187.800 L 160.000,195.000 Z" fill="#A9BECF" stroke="#B6CADD" stroke-width="1.25" stroke-linejoin="round" />
+      <rect x="55" y="190" width="105" height="5" rx="0" fill="#C2D1DF" stroke="#B6CADD" stroke-width="1.25" />
+      <g transform="translate(0 -24)">
+        <rect x="68" y="113" width="69" height="95" rx="4" fill="#CAD9E7" stroke="#8DA9C2" stroke-width="1.2" transform="rotate(-10 102 160)" />
+        <rect x="79" y="109" width="69" height="100" rx="4" fill="#E0EAF3" stroke="#8DA9C2" stroke-width="1.2" transform="rotate(7 113 160)" />
+        <path d="M 83,108 H 127 L 149,130 V 206 Q 149,211 144,211 H 83 Q 78,211 78,206 V 113 Q 78,108 83,108 Z" fill="url(#sheet)" stroke="#2A5C8A" stroke-width="1.55" stroke-linejoin="round" />
+        <path d="M 127,108 V 125 Q 127,130 132,130 H 149 Z" fill="#D1E0EC" stroke="#2A5C8A" stroke-width="1.3" stroke-linejoin="round" />
+        <line x1="92" y1="139" x2="116" y2="139" stroke="#2A5C8A" stroke-width="1.8" stroke-linecap="round" opacity=".74" />
+        <line x1="92" y1="151" x2="135" y2="151" stroke="#2A5C8A" stroke-width="1.8" stroke-linecap="round" opacity=".41" />
+        <line x1="92" y1="162" x2="134" y2="162" stroke="#2A5C8A" stroke-width="1.8" stroke-linecap="round" opacity=".41" />
+        <line x1="92" y1="173" x2="128" y2="173" stroke="#2A5C8A" stroke-width="1.8" stroke-linecap="round" opacity=".41" />
+        <line x1="92" y1="184" x2="132" y2="184" stroke="#2A5C8A" stroke-width="1.8" stroke-linecap="round" opacity=".41" />
+        <line x1="92" y1="195" x2="119" y2="195" stroke="#2A5C8A" stroke-width="1.8" stroke-linecap="round" opacity=".41" />
+      </g>
+      <text x="174" y="105" font-size="22.5" font-weight="700" fill="#1E293B" text-anchor="start">Input document</text>
+      <text x="174" y="141" font-size="18.4" font-weight="400" fill="#475569" text-anchor="start">unlabelled text</text>
+      <text x="174" y="168" font-size="18.4" font-weight="400" fill="#475569" text-anchor="start">no gold annotations</text>
+    </g>
+    <g id="black-box-llm">
+      <path d="M 466.000,188.000 L 497.000,169.400 L 589.000,169.400 L 558.000,188.000 Z" fill="#EAF1F7" stroke="#B6CADD" stroke-width="1.25" stroke-linejoin="round" />
+      <path d="M 558.000,188.000 L 589.000,169.400 L 589.000,175.400 L 558.000,194.000 Z" fill="#A9BECF" stroke="#B6CADD" stroke-width="1.25" stroke-linejoin="round" />
+      <rect x="466" y="188" width="92" height="6" rx="0" fill="#C2D1DF" stroke="#B6CADD" stroke-width="1.25" />
+      <path d="M 477.000,109.000 L 503.000,93.400 L 577.000,93.400 L 551.000,109.000 Z" fill="#475569" stroke="#162130" stroke-width="1.25" stroke-linejoin="round" />
+      <path d="M 551.000,109.000 L 577.000,93.400 L 577.000,169.400 L 551.000,185.000 Z" fill="#162130" stroke="#162130" stroke-width="1.25" stroke-linejoin="round" />
+      <rect x="477" y="109" width="74" height="76" rx="0" fill="#1E293B" stroke="#162130" stroke-width="1.25" />
+      <line x1="478" y1="109.6" x2="550" y2="109.6" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity=".24" />
+      <text x="598" y="105" font-size="22.5" font-weight="700" fill="#1E293B" text-anchor="start">Black-box LLM</text>
+      <rect x="598" y="120" width="135" height="28" rx="3" fill="#1E293B" />
+      <text x="665.5" y="140" font-size="16.4" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing=".42">ONE DECODE</text>
+      <text x="598" y="174" font-size="17.8" font-weight="400" fill="#475569" text-anchor="start">no logits or internals</text>
+    </g>
+    <g id="typed-extraction">
+      <text x="895" y="80" font-size="22.5" font-weight="700" fill="#1E293B" text-anchor="start">Typed extraction</text>
+      <text x="895" y="111.1" font-size="17.4" font-weight="700" fill="#475569" text-anchor="start">Entities:</text>
+      <rect x="976" y="93" width="130" height="25.5" rx="7" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1041.0" y="111.1" font-size="16.9" font-weight="400" fill="#2A5C8A" text-anchor="middle">Olympics:MISC</text>
+      <rect x="1112" y="93" width="107" height="25.5" rx="7" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1165.5" y="111.1" font-size="16.9" font-weight="400" fill="#2A5C8A" text-anchor="middle">Mediaș:LOC</text>
+      <rect x="1225" y="93" width="107" height="25.5" rx="7" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1278.5" y="111.1" font-size="16.9" font-weight="400" fill="#2A5C8A" text-anchor="middle">medal:MISC</text>
+      <rect x="976" y="125" width="130" height="25.5" rx="7" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1041.0" y="143.1" font-size="16.9" font-weight="400" fill="#2A5C8A" text-anchor="middle">China:LOC</text>
+      <rect x="1112" y="125" width="107" height="25.5" rx="7" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1165.5" y="143.1" font-size="16.9" font-weight="400" fill="#2A5C8A" text-anchor="middle">IOC:ORG</text>
+      <rect x="1225" y="125" width="107" height="25.5" rx="7" fill="#F2F6FA" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1278.5" y="143.1" font-size="16.9" font-weight="400" fill="#2A5C8A" text-anchor="middle">1894:TIME</text>
+      <text x="895" y="179.1" font-size="17.4" font-weight="700" fill="#475569" text-anchor="start">Relations:</text>
+      <rect x="988" y="161" width="86" height="25.5" rx="7" fill="#F9FBFD" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1031.0" y="179.1" font-size="16.9" font-weight="400" fill="#475569" text-anchor="middle">located-in</text>
+      <rect x="1085" y="161" width="84" height="25.5" rx="7" fill="#F9FBFD" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1127.0" y="179.1" font-size="16.9" font-weight="400" fill="#475569" text-anchor="middle">capital-of</text>
+      <rect x="1180" y="161" width="105" height="25.5" rx="7" fill="#F9FBFD" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1232.5" y="179.1" font-size="16.9" font-weight="400" fill="#475569" text-anchor="middle">date-of-birth</text>
+      <rect x="1296" y="161" width="34" height="25.5" rx="7" fill="#F9FBFD" stroke="#CBD5E1" stroke-width="1" />
+      <text x="1313.0" y="179.1" font-size="16.9" font-weight="400" fill="#475569" text-anchor="middle">…</text>
+    </g>
+    <text x="407.0" y="122" font-size="18" font-weight="700" fill="#2A5C8A" text-anchor="middle">prompt</text>
+    <line x1="369" y1="142" x2="436" y2="142" stroke="#2A5C8A" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 434,136.5 L 445,142 L 434,147.5 Z" fill="#2A5C8A" />
+    <text x="830.0" y="122" font-size="18" font-weight="700" fill="#2A5C8A" text-anchor="middle">extract</text>
+    <line x1="792" y1="142" x2="859" y2="142" stroke="#2A5C8A" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 857,136.5 L 868,142 L 857,147.5 Z" fill="#2A5C8A" />
+    <path d="M 922,189 V 200 Q 922,208 914,208 H 424 Q 415,208 415,217 V 230" fill="none" stroke="#2A5C8A" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M 409,228 L 415,239 L 421,228 Z" fill="#2A5C8A" />
+  </g>
+  <g id="type-signature-check" inkscape:groupmode="layer" inkscape:label="(a) TYPE-SIGNATURE CHECK">
+    <rect x="26" y="239" width="426" height="445" rx="0" fill="url(#field)" />
+    <text x="48" y="271" font-size="23.4" font-weight="700" fill="#1E293B" text-anchor="start" letter-spacing=".45">(a) TYPE-SIGNATURE CHECK</text>
+    <text x="48" y="303" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Hard schema signatures are checked</text>
+    <text x="48" y="326" font-size="19" font-weight="400" fill="#475569" text-anchor="start">against the emitted types</text>
+    <path d="M 48.000,352.000 L 58.000,346.000 L 167.000,346.000 L 157.000,352.000 Z" fill="#FAFCFE" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 157.000,352.000 L 167.000,346.000 L 167.000,403.000 L 157.000,409.000 Z" fill="#CBD9E6" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="48" y="352" width="109" height="57" rx="0" fill="#F2F6FA" stroke="#92ADC5" stroke-width="1.25" />
+    <text x="102.5" y="376" font-size="20" font-weight="700" fill="#1E293B" text-anchor="middle">Olympics</text>
+    <text x="102.5" y="398" font-size="17.8" font-weight="400" fill="#2A5C8A" text-anchor="middle">[MISC]</text>
+    <path d="M 321.000,352.000 L 331.000,346.000 L 440.000,346.000 L 430.000,352.000 Z" fill="#FAFCFE" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 430.000,352.000 L 440.000,346.000 L 440.000,403.000 L 430.000,409.000 Z" fill="#CBD9E6" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="321" y="352" width="109" height="57" rx="0" fill="#F2F6FA" stroke="#92ADC5" stroke-width="1.25" />
+    <text x="375.5" y="376" font-size="20" font-weight="700" fill="#1E293B" text-anchor="middle">Mediaș</text>
+    <text x="375.5" y="398" font-size="17.8" font-weight="400" fill="#2A5C8A" text-anchor="middle">[LOC]</text>
+    <line x1="173" y1="391.5" x2="307" y2="391.5" stroke="#C46A2B" stroke-width="2.65" stroke-linecap="round" />
+    <path d="M 305,386.5 L 315,391.5 L 305,396.5 Z" fill="#C46A2B" />
+    <text x="243.5" y="376.5" font-size="18.3" font-weight="700" fill="#C46A2B" text-anchor="middle">× located-in</text>
+    <path d="M 48.000,433.000 L 58.000,427.000 L 167.000,427.000 L 157.000,433.000 Z" fill="#FAFCFE" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 157.000,433.000 L 167.000,427.000 L 167.000,484.000 L 157.000,490.000 Z" fill="#CBD9E6" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="48" y="433" width="109" height="57" rx="0" fill="#F2F6FA" stroke="#92ADC5" stroke-width="1.25" />
+    <text x="102.5" y="457" font-size="20" font-weight="700" fill="#1E293B" text-anchor="middle">medal</text>
+    <text x="102.5" y="479" font-size="17.8" font-weight="400" fill="#2A5C8A" text-anchor="middle">[MISC]</text>
+    <path d="M 321.000,433.000 L 331.000,427.000 L 440.000,427.000 L 430.000,433.000 Z" fill="#FAFCFE" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 430.000,433.000 L 440.000,427.000 L 440.000,484.000 L 430.000,490.000 Z" fill="#CBD9E6" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="321" y="433" width="109" height="57" rx="0" fill="#F2F6FA" stroke="#92ADC5" stroke-width="1.25" />
+    <text x="375.5" y="457" font-size="20" font-weight="700" fill="#1E293B" text-anchor="middle">China</text>
+    <text x="375.5" y="479" font-size="17.8" font-weight="400" fill="#2A5C8A" text-anchor="middle">[LOC]</text>
+    <line x1="173" y1="472.5" x2="307" y2="472.5" stroke="#C46A2B" stroke-width="2.65" stroke-linecap="round" />
+    <path d="M 305,467.5 L 315,472.5 L 305,477.5 Z" fill="#C46A2B" />
+    <text x="243.5" y="457.5" font-size="18.3" font-weight="700" fill="#C46A2B" text-anchor="middle">× capital-of</text>
+    <path d="M 48.000,514.000 L 58.000,508.000 L 167.000,508.000 L 157.000,514.000 Z" fill="#FAFCFE" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 157.000,514.000 L 167.000,508.000 L 167.000,565.000 L 157.000,571.000 Z" fill="#CBD9E6" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="48" y="514" width="109" height="57" rx="0" fill="#F2F6FA" stroke="#92ADC5" stroke-width="1.25" />
+    <text x="102.5" y="538" font-size="20" font-weight="700" fill="#1E293B" text-anchor="middle">IOC</text>
+    <text x="102.5" y="560" font-size="17.8" font-weight="400" fill="#2A5C8A" text-anchor="middle">[ORG]</text>
+    <path d="M 321.000,514.000 L 331.000,508.000 L 440.000,508.000 L 430.000,514.000 Z" fill="#FAFCFE" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 430.000,514.000 L 440.000,508.000 L 440.000,565.000 L 430.000,571.000 Z" fill="#CBD9E6" stroke="#92ADC5" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="321" y="514" width="109" height="57" rx="0" fill="#F2F6FA" stroke="#92ADC5" stroke-width="1.25" />
+    <text x="375.5" y="538" font-size="20" font-weight="700" fill="#1E293B" text-anchor="middle">1894</text>
+    <text x="375.5" y="560" font-size="17.8" font-weight="400" fill="#2A5C8A" text-anchor="middle">[TIME]</text>
+    <line x1="173" y1="553.5" x2="307" y2="553.5" stroke="#C46A2B" stroke-width="2.65" stroke-linecap="round" />
+    <path d="M 305,548.5 L 315,553.5 L 305,558.5 Z" fill="#C46A2B" />
+    <text x="243.5" y="538.5" font-size="18.3" font-weight="700" fill="#C46A2B" text-anchor="middle">× date-of-birth</text>
+    <line x1="49" y1="641" x2="73" y2="641" stroke="#C46A2B" stroke-width="2.65" stroke-linecap="round" />
+    <text x="82" y="647" font-size="17.6" font-weight="400" fill="#475569" text-anchor="start">schema violation</text>
+    <text x="430" y="647" font-size="18.4" font-weight="400" fill="#C46A2B" text-anchor="end" font-style="italic">3 violated constraints</text>
+  </g>
+  <g id="hyperedge-packing" inkscape:groupmode="layer" inkscape:label="(b) HYPEREDGE PACKING">
+    <rect x="487" y="239" width="426" height="445" rx="0" fill="url(#field)" />
+    <text x="509" y="271" font-size="23.4" font-weight="700" fill="#1E293B" text-anchor="start" letter-spacing=".45">(b) HYPEREDGE PACKING</text>
+    <text x="509" y="303" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Each enclosure is a conflict hyperedge;</text>
+    <text x="509" y="326" font-size="19" font-weight="400" fill="#475569" text-anchor="start">at least one enclosed item must be wrong</text>
+    <path d="M 513.138,355.563 L 526.138,347.763 A 25,25 0 0 1 539.000,344.200 H 601 A 25,25 0 0 1 618.678,351.522 L 605.678,359.322 A 25,25 0 0 0 588.000,352.000 H 526 A 25,25 0 0 0 513.138,355.563 Z" fill="#FBEDDF" fill-opacity=".7" stroke="#C46A2B" stroke-opacity=".60" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M 605.678,359.322 L 618.678,351.522 A 25,25 0 0 1 626.000,369.200 V 554.2 A 25,25 0 0 1 613.862,575.637 L 600.862,583.437 A 25,25 0 0 0 613.000,562.000 V 377 A 25,25 0 0 0 605.678,359.322 Z" fill="#EED2BF" fill-opacity=".65" stroke="#C46A2B" stroke-opacity=".60" stroke-width="1.2" stroke-linejoin="round" />
+    <rect x="501" y="352" width="112" height="235" rx="25" fill="#FDF5EE" fill-opacity=".66" stroke="#C46A2B" stroke-opacity=".62" stroke-width="1.25" />
+    <text x="557" y="379" font-size="18.5" font-weight="700" fill="#1E293B" text-anchor="middle">Olympics</text>
+    <text x="557" y="574" font-size="16.2" font-weight="400" fill="#475569" text-anchor="middle">located-in</text>
+    <line x1="557" y1="416" x2="557" y2="527" stroke="#C46A2B" stroke-width="2.4" stroke-linecap="round" opacity=".8" />
+    <path d="M 546.710,398.850 L 552.710,395.250 A 20,20 0 0 1 573.290,429.550 L 567.290,433.150 A 20,20 0 0 0 546.710,398.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="557" cy="416" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="557" y="422" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>H</tspan><tspan font-size="14.8" dx="0.7" dy="5">1</tspan></text>
+    <path d="M 546.710,454.850 L 552.710,451.250 A 20,20 0 0 1 573.290,485.550 L 567.290,489.150 A 20,20 0 0 0 546.710,454.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="557" cy="472" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="557" y="478" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>T</tspan><tspan font-size="14.8" dx="0.7" dy="5">1</tspan></text>
+    <path d="M 546.710,510.850 L 552.710,507.250 A 20,20 0 0 1 573.290,541.550 L 567.290,545.150 A 20,20 0 0 0 546.710,510.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="557" cy="528" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="557" y="534" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>R</tspan><tspan font-size="14.8" dx="0.7" dy="5">1</tspan></text>
+    <path d="M 650.138,355.563 L 663.138,347.763 A 25,25 0 0 1 676.000,344.200 H 738 A 25,25 0 0 1 755.678,351.522 L 742.678,359.322 A 25,25 0 0 0 725.000,352.000 H 663 A 25,25 0 0 0 650.138,355.563 Z" fill="#FBEDDF" fill-opacity=".7" stroke="#C46A2B" stroke-opacity=".60" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M 742.678,359.322 L 755.678,351.522 A 25,25 0 0 1 763.000,369.200 V 554.2 A 25,25 0 0 1 750.862,575.637 L 737.862,583.437 A 25,25 0 0 0 750.000,562.000 V 377 A 25,25 0 0 0 742.678,359.322 Z" fill="#EED2BF" fill-opacity=".65" stroke="#C46A2B" stroke-opacity=".60" stroke-width="1.2" stroke-linejoin="round" />
+    <rect x="638" y="352" width="112" height="235" rx="25" fill="#FDF5EE" fill-opacity=".66" stroke="#C46A2B" stroke-opacity=".62" stroke-width="1.25" />
+    <text x="694" y="379" font-size="18.5" font-weight="700" fill="#1E293B" text-anchor="middle">medal</text>
+    <text x="694" y="574" font-size="16.2" font-weight="400" fill="#475569" text-anchor="middle">capital-of</text>
+    <line x1="694" y1="416" x2="694" y2="527" stroke="#C46A2B" stroke-width="2.4" stroke-linecap="round" opacity=".8" />
+    <path d="M 683.710,398.850 L 689.710,395.250 A 20,20 0 0 1 710.290,429.550 L 704.290,433.150 A 20,20 0 0 0 683.710,398.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="694" cy="416" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="694" y="422" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>H</tspan><tspan font-size="14.8" dx="0.7" dy="5">2</tspan></text>
+    <path d="M 683.710,454.850 L 689.710,451.250 A 20,20 0 0 1 710.290,485.550 L 704.290,489.150 A 20,20 0 0 0 683.710,454.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="694" cy="472" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="694" y="478" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>T</tspan><tspan font-size="14.8" dx="0.7" dy="5">2</tspan></text>
+    <path d="M 683.710,510.850 L 689.710,507.250 A 20,20 0 0 1 710.290,541.550 L 704.290,545.150 A 20,20 0 0 0 683.710,510.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="694" cy="528" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="694" y="534" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>R</tspan><tspan font-size="14.8" dx="0.7" dy="5">2</tspan></text>
+    <path d="M 787.138,355.563 L 800.138,347.763 A 25,25 0 0 1 813.000,344.200 H 875 A 25,25 0 0 1 892.678,351.522 L 879.678,359.322 A 25,25 0 0 0 862.000,352.000 H 800 A 25,25 0 0 0 787.138,355.563 Z" fill="#FBEDDF" fill-opacity=".7" stroke="#C46A2B" stroke-opacity=".60" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M 879.678,359.322 L 892.678,351.522 A 25,25 0 0 1 900.000,369.200 V 554.2 A 25,25 0 0 1 887.862,575.637 L 874.862,583.437 A 25,25 0 0 0 887.000,562.000 V 377 A 25,25 0 0 0 879.678,359.322 Z" fill="#EED2BF" fill-opacity=".65" stroke="#C46A2B" stroke-opacity=".60" stroke-width="1.2" stroke-linejoin="round" />
+    <rect x="775" y="352" width="112" height="235" rx="25" fill="#FDF5EE" fill-opacity=".66" stroke="#C46A2B" stroke-opacity=".62" stroke-width="1.25" />
+    <text x="831" y="379" font-size="18.5" font-weight="700" fill="#1E293B" text-anchor="middle">IOC</text>
+    <text x="831" y="574" font-size="16.2" font-weight="400" fill="#475569" text-anchor="middle">date-of-birth</text>
+    <line x1="831" y1="416" x2="831" y2="527" stroke="#C46A2B" stroke-width="2.4" stroke-linecap="round" opacity=".8" />
+    <path d="M 820.710,398.850 L 826.710,395.250 A 20,20 0 0 1 847.290,429.550 L 841.290,433.150 A 20,20 0 0 0 820.710,398.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="831" cy="416" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="831" y="422" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>H</tspan><tspan font-size="14.8" dx="0.7" dy="5">3</tspan></text>
+    <path d="M 820.710,454.850 L 826.710,451.250 A 20,20 0 0 1 847.290,485.550 L 841.290,489.150 A 20,20 0 0 0 820.710,454.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="831" cy="472" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="831" y="478" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>T</tspan><tspan font-size="14.8" dx="0.7" dy="5">3</tspan></text>
+    <path d="M 820.710,510.850 L 826.710,507.250 A 20,20 0 0 1 847.290,541.550 L 841.290,545.150 A 20,20 0 0 0 820.710,510.850 Z" fill="#EBC9B1" stroke="#C46A2B" stroke-opacity=".83" stroke-width="1.2" />
+    <circle cx="831" cy="528" r="20" fill="#FFF9F3" stroke="#C46A2B" stroke-opacity=".90" stroke-width="1.25" />
+    <text x="831" y="534" font-size="21" font-weight="700" fill="#1E293B" text-anchor="middle"><tspan>R</tspan><tspan font-size="14.8" dx="0.7" dy="5">3</tspan></text>
+    <path d="M 501,598 Q 501,607 514,607 H 687 Q 700,607 700,617 Q 700,607 713,607 H 888 Q 901,607 901,598" fill="none" stroke="#2A5C8A" stroke-width="1.85" stroke-linecap="round" />
+    <text x="700" y="644" font-size="20.5" font-weight="400" fill="#2A5C8A" text-anchor="middle" font-style="italic">maximum disjoint packing |M| = 3</text>
+    <text x="700" y="669" font-size="17.8" font-weight="400" fill="#475569" text-anchor="middle">three vertex-disjoint conflict hyperedges</text>
+  </g>
+  <g id="certificate" inkscape:groupmode="layer" inkscape:label="(c) CERTIFICATE">
+    <rect x="948" y="239" width="426" height="445" rx="0" fill="url(#field)" />
+    <text x="970" y="271" font-size="23.4" font-weight="700" fill="#1E293B" text-anchor="start" letter-spacing=".45">(c) CERTIFICATE</text>
+    <text x="1161" y="323" font-size="28.5" font-weight="400" fill="#2A5C8A" text-anchor="middle"><tspan font-style="italic">|M|</tspan><tspan dx="8">≤</tspan><tspan dx="8">#errors</tspan></text>
+    <path d="M 972.000,358.000 L 990.000,347.200 L 1350.000,347.200 L 1332.000,358.000 Z" fill="#FFF7ED" stroke="#B87545" stroke-width="1.25" stroke-linejoin="round" />
+    <path d="M 1332.000,358.000 L 1350.000,347.200 L 1350.000,463.200 L 1332.000,474.000 Z" fill="#E8C3A7" stroke="#B87545" stroke-width="1.25" stroke-linejoin="round" />
+    <rect x="972" y="358" width="360" height="116" rx="0" fill="url(#certificate)" stroke="#B87545" stroke-width="1.25" />
+    <text x="1152" y="393" font-size="17.9" font-weight="700" fill="#C46A2B" text-anchor="middle" letter-spacing=".98">CONDITIONAL LOWER BOUND</text>
+    <text x="1152" y="451" font-size="53" font-weight="700" fill="#1E293B" text-anchor="middle">#errors ≥ 3</text>
+    <rect x="972" y="501" width="378" height="47" rx="0" fill="#EFF8F7" />
+    <path d="M 984,524 l 6,6 l 13,-15" fill="none" stroke="#1D7A74" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="1018" y="521" font-size="19.5" font-weight="700" fill="#1D7A74" text-anchor="start">Conditionally sound</text>
+    <text x="1018" y="540.6" font-size="17.8" font-weight="400" fill="#475569" text-anchor="start">under valid rules, each set has an error</text>
+    <rect x="972" y="555" width="378" height="47" rx="0" fill="#EFF8F7" />
+    <path d="M 984,578 l 6,6 l 13,-15" fill="none" stroke="#1D7A74" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="1018" y="575" font-size="19.5" font-weight="700" fill="#1D7A74" text-anchor="start">Gold-free</text>
+    <text x="1018" y="594.6" font-size="17.8" font-weight="400" fill="#475569" text-anchor="start">no labels or reference output</text>
+    <rect x="972" y="609" width="378" height="47" rx="0" fill="#EFF8F7" />
+    <path d="M 984,632 l 6,6 l 13,-15" fill="none" stroke="#1D7A74" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="1018" y="629" font-size="19.5" font-weight="700" fill="#1D7A74" text-anchor="start">Single pass</text>
+    <text x="1018" y="648.6" font-size="17.8" font-weight="400" fill="#475569" text-anchor="start">one deterministic decode</text>
+  </g>
+  <g id="certificate-flow" inkscape:groupmode="layer" inkscape:label="Certificate flow arrows">
+    <line x1="456" y1="452" x2="475" y2="452" stroke="#2A5C8A" stroke-width="2.9" stroke-linecap="round" />
+    <path d="M 473,447.0 L 483,452 L 473,457.0 Z" fill="#2A5C8A" />
+    <line x1="917" y1="452" x2="936" y2="452" stroke="#2A5C8A" stroke-width="2.9" stroke-linecap="round" />
+    <path d="M 934,447.0 L 944,452 L 934,457.0 Z" fill="#2A5C8A" />
+  </g>
 </svg>

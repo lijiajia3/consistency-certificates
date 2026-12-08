@@ -303,8 +303,8 @@ _outbox(85.5, 8.2, 24, 3.5, "one deterministic decode")
 _outbox(85.5, 3.8, 24, 3.5, "a provable floor, not an estimate")
 save(fig, "F1_concept")
 """
-from make_figure1_svg import write_assets as write_figure1_assets
-write_figure1_assets(FIG)
+from update_round2_figures import make_f1 as write_figure1_assets
+write_figure1_assets()
 
 # The statistical figures use a separate Nature-style visual layer.  Exit after
 # generating them; the legacy code below remains only as a provenance snapshot.

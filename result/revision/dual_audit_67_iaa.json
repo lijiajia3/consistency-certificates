@@ -1,0 +1,70 @@
+{
+  "n_rows": 67,
+  "unique_documents": 33,
+  "pre_matched_one_endpoint_rows": 59,
+  "a1_counts": {
+    "RESOLVED_TO_GOLD_ID": 37,
+    "UNMATCHED_ONLY": 29,
+    "AMBIGUITY_ONLY": 1
+  },
+  "a2_counts": {
+    "RESOLVED_TO_GOLD_ID": 37,
+    "UNMATCHED_ONLY": 25,
+    "AMBIGUITY_ONLY": 5
+  },
+  "three_class_outcome": {
+    "agree": 59,
+    "total": 67,
+    "percent_agreement": 88.06,
+    "pe": 0.4676,
+    "kappa": 0.7757,
+    "doc_cluster_ci95": [
+      0.6161,
+      0.9114
+    ]
+  },
+  "binary_resolvability": {
+    "agree": 61,
+    "total": 67,
+    "percent_agreement": 91.04,
+    "pe": 0.5055,
+    "kappa": 0.8189,
+    "doc_cluster_ci95": [
+      0.6487,
+      0.9474
+    ]
+  },
+  "jointly_resolved_count": 34,
+  "jointly_resolved_exact_pair_match": 33,
+  "jointly_resolved_exact_pair_pct": 97.06,
+  "jointly_resolved_exact_pair_match_raw": 32,
+  "jointly_resolved_exact_pair_pct_raw": 94.12,
+  "gold_errors_a1": {
+    "resolved": 37,
+    "confirmed_gold_errors": 37,
+    "rel_absent": 36,
+    "rel_present_type_error": 1,
+    "gold_correct": 0
+  },
+  "gold_errors_a2": {
+    "resolved": 37,
+    "confirmed_gold_errors": 37,
+    "rel_absent": 36,
+    "rel_present_type_error": 1,
+    "gold_correct": 0
+  },
+  "gold_errors_joint_a1_ids": {
+    "resolved": 34,
+    "confirmed_gold_errors": 34,
+    "rel_absent": 33,
+    "rel_present_type_error": 1,
+    "gold_correct": 0
+  },
+  "gold_errors_joint_a2_ids": {
+    "resolved": 34,
+    "confirmed_gold_errors": 34,
+    "rel_absent": 33,
+    "rel_present_type_error": 1,
+    "gold_correct": 0
+  }
+}
