@@ -1,64 +1,43 @@
-# Consistency Certificates：修订实验结果
+# Consistency Certificates: Final Offline Reproduction Results
 
-本轮修订将证书的数学对象纠正为“冲突超图”：类型签名违反对应三元超边
-`{头实体类型项, 尾实体类型项, 关系断言项}`。错误项构成超图的 hitting set，最大顶点不相交
-超边打包数给出条件错误下界。实现采用精确分支定界，并与 500 个随机小超图的穷举结果逐一核对。
+This summary mirrors the final verified metrics produced by `python3 code/reproduce_all.py` (17/17 offline tasks passing, including all publication figures F1–F11) under the unified declared-schema parser (`is_valid_extraction` in `code/common.py`) and order-invariant ambiguous-entity-name abstention (`extract_entity_types`).
 
-## Re-DocRED 主结果
+## Re-DocRED Main Results (297-Document Common Set, Empirical Signatures)
 
-297 篇公共文档、四个可用主模型、经验签名：
-
-| 模型 | 触发文档 | 冲突超边 | 精确下界总和 | 回溯验证 | 可检测的已发出错误 |
+| Model | Firing Docs | Unique Hyperedges | Runtime Bound Sum | Checkable Validation (Raw) | Implicated Emitted Errors |
 |---|---:|---:|---:|---:|---:|
 | Qwen2.5-14B | 195/297 | 657 | 273 | 632/632 | 24.82% |
-| Qwen2.5-32B | 196/297 | 573 | 247 | 540/540 | 24.40% |
-| Qwen2.5-72B | 214/297 | 773 | 346 | 684/684 | 24.11% |
+| Qwen2.5-32B | 195/297 | 570 | 246 | 537/537 | 24.21% |
+| Qwen2.5-72B | 214/297 | 771 | 345 | 682/682 | 24.03% |
 | DeepSeek-V3 | 218/297 | 752 | 297 | 691/691 | 25.23% |
 
-- 四个主模型的精确下界合计为 **1,163**（273 + 247 + 346 + 297）。
-- 2,769 条经验签名违反记录去重后形成 **2,755 条唯一冲突超边**；表中“冲突超边”均按唯一超边计数。
-- 经验签名 2547/2547，但其签名库与验证数据共享注释来源，因此仅作为构造对齐的诊断结果。
-- 定义签名 340/340，单侧 95% 假阳性率上界为 **0.88%**。
-- 二折不相交文档签名：**3495/3501 = 99.8%**，exact 95% CI 99.63–99.94%。
-- 人工指定、且不使用语料统计的 schema 签名：**3076/3122 = 98.5%**，exact 95% CI 98.04–98.92%。
-- 保守的 cluster-ID 对齐使不可核验违反从旧字符串启发式的 188 个增加到 222 个。
-- 精确下界与真错误数的 Spearman 相关为 0.327–0.369；文档 tightness 中位数为 0.080–0.083。
-- 5%、10%、20% 审核预算下，按证书排序平均每篇发现 12.63、12.25、11.45 个错误；
-  跨模型分歧基线为 10.20、10.07、10.82，随机基线为 10.37、10.38、10.37。
-- Qwen2.5-32B 的 102 个唯一、证书可见且金标可核验的错误项中，28 个在五次随机解码中至少复现三次（27.5%）。
-- 五模型严格完整性检查均为 50/50 文档、每文档 5 次随机解码。稳定错误项比例分别为
-  Qwen2.5-14B 31/158（19.6%）、Qwen2.5-32B 28/102（27.5%）、
-  Qwen2.5-72B 74/168（44.0%）、DeepSeek-V3 80/158（50.6%）、GLM-4-32B
-  54/223（24.2%）；完整 0/5--5/5 分布见 `result/revision/self_consistency_by_model.csv`。
-- GLM-4-32B 跨架构对照：300/300 篇有效，精确下界合计 395，1085/1085 个可核验违反成立，
-  逐文档 theorem 300/300 通过；唯一反复触发长度上限的文档使用了不含 gold 信息的防重复输出 fallback。
-- Qwen2.5-7B 的公开缓存包含 247 条记录，其中 15 条为有效结构化输出（15/247，6.1%）、
-  111 条为显式错误记录、121 条没有可用实体或关系；其余 53 个计划索引没有缓存文件，未计入有效率分母。
-  逐文档状态见 `result/revision/qwen7b_output_accounting.csv`。
+- **Exact bound total (= exact transversal):** **1,161** (`273 + 246 + 345 + 297`) across all **1,188** document–model pairs (`transversal_sensitivity.csv`).
+- **Deduplication:** **2,764** raw empirical violation records deduplicate (14 exact duplicate emissions across 10 document–model pairs) into **2,750** unique conflict hyperedges; **2,542** records are checkable (0 disagreements, construction-aligned diagnostic) and **222 (8.0%)** are uncheckable under conservative cluster-ID alignment.
+- **Order invariance & abstention:** Reversing entity lists yields identical bounds across all **1,498** valid Re-DocRED document–model pairs (`2 + 298 + 300 + 300 + 299 + 299`) and all 150 SciERC documents; multi-typed ambiguous entity names affect 8 entity-name instances across 8 document–model pairs spanning 4 distinct documents (indices 33, 49, 126, 179; 67 abstained relations).
+- **Definitional rules:** **340/340** checkable validations (working one-sided 95% binomial checkable disagreement upper bound **0.88%**).
+- **Disjoint-document two-fold hold-out (all 300 docs):** **3,487/3,493 = 99.8%** (working binomial 95% CI 99.63–99.94%, cluster-bootstrap 95% CI 99.60–100%).
+- **Manually specified schema-only signatures (zero corpus, all 300 docs):** **3,071/3,117 = 98.5%** (working binomial 95% CI 98.04–98.92%, cluster-bootstrap 95% CI 97.55–99.31%).
+- **Base-rate & permutation controls (297 common docs, 12,899 checkable unique triples):** 71.5% spurious-relation rate, 74.5% base 3-item hyperedge error rate, 82.0% relation-stratified baseline, 74.7% permuted-signature mean (max 87.5%, empirical $p < 0.001$), 73.3% random-signature mean ($p < 0.001$), vs. **98.5%** (2,975/3,019) schema-only flagged (+24.0 pp lift over base, cluster-bootstrap 95% CI 21.9–26.2 pp; +31.4 pp over unflagged, CI 28.7–34.2 pp).
+- **Deployable non-circular self-consistency comparison (Table IV, 50-doc prefix; GLM 45 complete valid docs):** Using document-isolated hold-out signatures learned strictly from disjoint docs 50–299 (703/703 = 100% validated on the prefix) and all runtime conflict sets without gold post-filtering, single-decode conflict sets implicate **+5.6 to +14.6 additional percentage points** of gold-verifiable emitted errors missed by $K=5$ self-consistency (`Qwen14B: +6.1 pp`, `32B: +5.6 pp`, `72B: +12.3 pp`, `DeepSeek-V3: +14.6 pp`, `GLM-4-32B: +9.9 pp`; SC item-level FPR 7.1–17.4%, Cert co-implicated gold-correct items 15.2–22.5%).
+- **Empirical mechanism check (Table V, same 50/45 complete valid docs):** Stable implicated errors recurring $\ge 3/5$: Qwen2.5-14B `31/158 (19.6%)`, Qwen2.5-32B `24/97 (24.7%)`, Qwen2.5-72B `73/165 (44.2%)`, DeepSeek-V3 `80/158 (50.6%)`, GLM-4-32B `51/172 (29.7%)`.
+- **Triage & partial correlation:** Raw Spearman $\rho = 0.327$–$0.369$; 5%/10%/20% review-budget 4-model mean errors/doc: emitted relation volume `16.58 / 16.27 / 15.48`, total items `16.15 / 16.23 / 15.37`, certificate bound `12.63 / 12.25 / 11.44`, cross-model disagreement `10.20 / 10.07 / 10.81`, random `10.37 / 10.38 / 10.36`. Descriptive partial Spearman controlling for emitted relations: $\rho_{\mathrm{partial}} = 0.183$–$0.239$ (all $p \le 0.0016$).
+- **Cross-architecture control (GLM-4-32B):** **299/300 (99.7%)** valid (doc 68 abstained due to malformed `.entities` key; doc 137 used the concise-output fallback), **1,079/1,079** checkable validations, **1,132** unique hyperedges, runtime bound total **393**, implicated emitted errors **31.75%** (`1,170/3,685`).
+- **Weak-model cliff (Qwen2.5-7B):** **2/247 (0.8%)** valid structured outputs under the unified schema parser (111 API/parse errors, 109 length-truncated empty records, 25 malformed keys/entries; 53 planned indices absent in 244–299).
+- **Candidate functional rules (excluded from certified bounds):** **415/449 (92.4%)** checkable clashes validated (working binomial 95% CI 89.6–94.7%, 297-doc cluster-bootstrap 95% CI 84.2–97.5%; 27 uncheckable).
+- **Dual-annotator 67-row audit (Jiaxuan Li & Qingjie Hou, 33 docs):** 59/67 three-class ($\kappa = 0.776$, cluster CI 0.616–0.911), 61/67 binary resolvability ($\kappa = 0.819$, CI 0.649–0.947), 32/34 raw blinded exact-ID match (33/34 post-correction), 34/34 jointly resolved errors (`result/revision/dual_audit_67_iaa.json`).
 
-## 独立语料 SciERC
+## Independent Corpus Validation (SciERC)
 
-签名只由 SciERC 350 篇训练文档构造，在全部 50 篇开发集和 100 篇测试集上冻结评估：
+Frozen signatures derived strictly from 350 SciERC training documents, evaluated on all 50 dev + 100 test documents (Qwen2.5-32B):
+- **150/150** valid documents (0 multi-typed ambiguous entity names), **109** firing;
+- **134/134 (100%)** checkable violations validated (working binomial 95% CI 97.28–100%);
+- **127/261 (48.7%)** uncheckable violations, constraining overall validation to **51.3–100%** without assumptions;
+- Runtime bound **159** vs. gold-checkable subgraph bound **93** (`150/150` checkable-subgraph bound $\le$ 1,373 gold-verifiable errors).
 
-- 150/150 文档有效，109 篇触发；
-- 134/134 个可核验违反成立，exact 95% CI 97.28–100%；
-- 127 个违反因端点不能保守对齐而不进入回溯验证分母；
-- runtime 下界 159，gold-checkable 下界 93；
-- 150/150 篇均满足“可核验下界不超过 gold-verifiable 已发出错误数”。
-
-## 复现
+## One-Command Offline Reproduction
 
 ```bash
-python3 code/certificate.py
-python3 code/analyze.py
-python3 code/ablation_holdout.py
-python3 code/ablation_schema.py
-python3 code/analyze_glm.py
-python3 code/analyze_revision.py
-python3 code/analyze_resample.py --all-models --documents 50 --samples 5 --require-complete
-python3 code/analyze_scierc.py --require-complete
-python3 code/make_figures_pub.py
 python3 code/reproduce_all.py
 ```
 
-完整机器可读结果位于 `result/revision/` 和 `result/scierc/`。
+Machine-readable outputs live in `result/revision/`, `result/scierc/`, and `result/reproduction/manifest.json`.
