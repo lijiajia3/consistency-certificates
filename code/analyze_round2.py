@@ -876,6 +876,259 @@ def accounting_diagnostics() -> dict:
     }
 
 
+def audit_supplement_diagnostics(rows: list[dict]) -> dict:
+    """Reproducible supplementary diagnostics:
+    1. Side-by-side signature source comparison (empirical, schema-only, definitional) on 297 common docs.
+    2. Within-volume-stratum triage & two-stage volume-then-bound tie-breaking.
+    3. K=5 self-consistency threshold sweep (tau in {2,3,4,5}) for FPR sensitivity.
+    4. Document-level certificate bound distribution across all five evaluated models.
+    """
+    from itertools import product
+
+    schema_ht = {
+        "P131": ({"LOC", "ORG", "MISC", "PER"}, {"LOC"}),
+        "P17":  ({"LOC", "ORG", "MISC", "PER"}, {"LOC"}),
+        "P27":  ({"PER"}, {"LOC"}),
+        "P150": ({"LOC"}, {"LOC"}),
+        "P800": ({"PER", "ORG"}, {"MISC", "ORG"}),
+        "P527": ({"MISC", "ORG", "LOC"}, {"MISC", "ORG", "LOC", "PER"}),
+        "P361": ({"MISC", "ORG", "LOC", "PER"}, {"MISC", "ORG", "LOC"}),
+        "P175": ({"MISC"}, {"PER", "ORG"}),
+        "P577": ({"MISC", "ORG"}, {"TIME"}),
+        "P1344": ({"PER", "ORG"}, {"MISC", "ORG"}),
+        "P710": ({"MISC", "ORG"}, {"PER", "ORG"}),
+        "P463": ({"PER", "ORG"}, {"ORG"}),
+        "P1001": ({"MISC", "ORG", "LOC"}, {"LOC", "ORG"}),
+        "P495": ({"MISC", "ORG", "PER"}, {"LOC"}),
+        "P569": ({"PER"}, {"TIME"}),
+        "P161": ({"MISC"}, {"PER"}),
+        "P571": ({"ORG", "MISC", "LOC"}, {"TIME"}),
+        "P264": ({"PER", "ORG", "MISC"}, {"ORG"}),
+    }
+    schema_sigs = {pid: {"signatures": [list(p) for p in product(hs, ts)]} for pid, (hs, ts) in schema_ht.items()}
+
+    # 1. Signature source comparison on 297 common docs (4 primary models)
+    sig_comp = {}
+    for label, sigs, mode in [
+        ("empirical_18", EMPIRICAL, "empirical"),
+        ("schema_only_18", schema_sigs, "empirical"),
+        ("definitional_5", EMPIRICAL, "definitional"),
+    ]:
+        tot_pairs = firing = tot_bound = chk_ok = chk_tot = det_err = tot_err = 0
+        per_m = {}
+        for m in MODELS:
+            m_b = m_f = m_det = m_err = m_ok = m_tot = 0
+            for idx in COMMON:
+                ext = load(m, idx)
+                doc = DOCS[idx]
+                v, etype = find_violations(ext, sigs, mode)
+                b = maximum_disjoint_lower_bound([x["he"] for x in v])
+                val_recs, _ = validate_against_gold(v, etype, doc)
+                ok = sum(1 for r in val_recs if r["checkable"] and r["sound"])
+                tot = sum(1 for r in val_recs if r["checkable"])
+                errs = gold_error_records(ext, doc)["errors"]
+                v_atoms = set().union(*(x["he"] for x in v)) if v else set()
+                det = sum(1 for e in errs if e["item"] in v_atoms)
+                m_b += b
+                m_f += int(b > 0)
+                m_ok += ok
+                m_tot += tot
+                m_det += det
+                m_err += len(errs)
+            tot_pairs += len(COMMON)
+            firing += m_f
+            tot_bound += m_b
+            chk_ok += m_ok
+            chk_tot += m_tot
+            det_err += m_det
+            tot_err += m_err
+            per_m[MODEL_LABEL[m]] = {
+                "firing_rate": m_f / len(COMMON),
+                "total_bound": m_b,
+                "mean_bound": m_b / len(COMMON),
+                "validated": m_ok,
+                "checkable": m_tot,
+                "validation_rate": m_ok / m_tot if m_tot else 1.0,
+                "detectable_errors": m_det,
+                "total_gold_errors": m_err,
+                "detectable_share": m_det / m_err if m_err else 0.0,
+            }
+        sig_comp[label] = {
+            "pairs": tot_pairs,
+            "firing_pairs": firing,
+            "firing_rate": firing / tot_pairs,
+            "total_bound": tot_bound,
+            "mean_bound": tot_bound / tot_pairs,
+            "validated": chk_ok,
+            "checkable": chk_tot,
+            "validation_rate": chk_ok / chk_tot if chk_tot else 1.0,
+            "detectable_errors": det_err,
+            "total_gold_errors": tot_err,
+            "detectable_share": det_err / tot_err if tot_err else 0.0,
+            "per_model": per_m,
+        }
+
+    # 2. Within-volume-stratum triage & two-stage tie-breaking
+    by_model = defaultdict(list)
+    for r in rows:
+        by_model[r["model"]].append(r)
+
+    def _expected_top_k_by_key(items: list[dict], k: int, key_fn) -> float:
+        ordered = sorted(items, key=key_fn, reverse=True)
+        cutoff = key_fn(ordered[k - 1])
+        above = [x for x in items if key_fn(x) > cutoff]
+        at_cut = [x for x in items if key_fn(x) == cutoff]
+        rem = k - len(above)
+        return (sum(x["gold_verifiable_errors"] for x in above)
+                + rem * float(np.mean([x["gold_verifiable_errors"] for x in at_cut]))) / k
+
+    strat_triage = {}
+    for k in [25, 50, 100]:
+        vol_only_vals, vol_bound_vals, q_rand_vals, q_bound_vals = [], [], [], []
+        for m, mrows in sorted(by_model.items()):
+            vol_only_vals.append(_expected_top_k_by_key(mrows, k, lambda x: x["n_relations"]))
+            vol_bound_vals.append(_expected_top_k_by_key(mrows, k, lambda x: (x["n_relations"], x["certificate_bound"])))
+            s_vol = sorted(mrows, key=lambda x: x["n_relations"])
+            qs = np.array_split(s_vol, 4)
+            q_ks = [k // 4 + (1 if i < k % 4 else 0) for i in range(4)]
+            qr_tot = qb_tot = 0.0
+            for q_arr, qk in zip(qs, q_ks):
+                ql = list(q_arr)
+                qr_tot += qk * float(np.mean([x["gold_verifiable_errors"] for x in ql]))
+                qb_tot += qk * _expected_top_k_by_key(ql, qk, lambda x: x["certificate_bound"])
+            q_rand_vals.append(qr_tot / k)
+            q_bound_vals.append(qb_tot / k)
+        strat_triage[f"k={k}"] = {
+            "vol_only_mean": float(np.mean(vol_only_vals)),
+            "vol_then_bound_mean": float(np.mean(vol_bound_vals)),
+            "two_stage_delta": float(np.mean(vol_bound_vals) - np.mean(vol_only_vals)),
+            "within_quartile_random": float(np.mean(q_rand_vals)),
+            "within_quartile_bound": float(np.mean(q_bound_vals)),
+            "within_quartile_delta": float(np.mean(q_bound_vals) - np.mean(q_rand_vals)),
+        }
+    q4_top25 = {}
+    for m, mrows in sorted(by_model.items()):
+        q4 = list(np.array_split(sorted(mrows, key=lambda x: x["n_relations"]), 4)[3])
+        rm = float(np.mean([x["gold_verifiable_errors"] for x in q4]))
+        bm = _expected_top_k_by_key(q4, 25, lambda x: x["certificate_bound"])
+        q4_top25[m] = {"q4_random": rm, "q4_bound_top25": bm, "delta": bm - rm}
+    strat_triage["q4_top25_per_model"] = q4_top25
+
+    # 3. K=5 SC threshold sensitivity sweep (tau in {2, 3, 4, 5})
+    docs50 = DOCS[:50]
+    holdout_sigs = derive_signatures(range(50, len(DOCS)))
+    sc_sweep = {}
+    for tau in [2, 3, 4, 5]:
+        t_rows = []
+        for model in RESAMPLE_MODELS:
+            total_err = both_det = cert_only = sc_only = corr_tot = corr_sc = corr_cert = 0
+            for idx, doc in enumerate(docs50):
+                b = load(model, idx)
+                decodes = []
+                for kk in range(5):
+                    p = Path(ROOT) / "result" / "resample" / safe(model) / f"{idx:04d}_{kk}.json"
+                    if p.exists():
+                        try:
+                            dd = json.loads(p.read_text(encoding="utf-8"))
+                            if is_valid_extraction(dd):
+                                decodes.append(dd)
+                        except json.JSONDecodeError:
+                            pass
+                if not is_valid_extraction(b) or len(decodes) != 5:
+                    continue
+                rel_sets = [{relation_key(r) for r in d.get("relations", []) if isinstance(r, dict) and relation_key(r)[1]} for d in decodes]
+                ent_sets = [entity_type_keys(d) for d in decodes]
+                v, etype = find_violations(b, holdout_sigs, "empirical")
+                cert_items = set().union(*(x["he"] for x in v)) if v else set()
+                for e in gold_error_records(b, doc)["errors"]:
+                    freq = error_recurrence(e, rel_sets, ent_sets)
+                    sc_det = freq < tau
+                    c_det = e["item"] in cert_items
+                    total_err += 1
+                    if c_det and sc_det:
+                        both_det += 1
+                    elif c_det:
+                        cert_only += 1
+                    elif sc_det:
+                        sc_only += 1
+                grel = gold_relation_ids(doc)
+                for name, et in etype.items():
+                    al = align_gold_entity(name, doc)
+                    if al["gold_type"] is not None and al["gold_type"] == et:
+                        corr_tot += 1
+                        if f"E:{name}" in cert_items:
+                            corr_cert += 1
+                        if sum((name, et) in es for es in ent_sets) < tau:
+                            corr_sc += 1
+                for h, pid, t in emitted_relations(b):
+                    ha, ta = align_gold_entity(h, doc), align_gold_entity(t, doc)
+                    if not ha["candidate_ids"] or not ta["candidate_ids"]:
+                        continue
+                    if any((hi, pid, ti) in grel for hi in ha["candidate_ids"] for ti in ta["candidate_ids"]):
+                        corr_tot += 1
+                        if f"R:{h}|{pid}|{t}" in cert_items:
+                            corr_cert += 1
+                        if sum((h, pid, t) in rs for rs in rel_sets) < tau:
+                            corr_sc += 1
+            sc_tot = both_det + sc_only
+            cert_tot = both_det + cert_only
+            t_rows.append({
+                "model": model.split("/")[-1],
+                "total_gold_errors": total_err,
+                "sc_recall": sc_tot / total_err,
+                "sc_fpr": corr_sc / corr_tot,
+                "cert_recall": cert_tot / total_err,
+                "cert_coimplicated_rate": corr_cert / corr_tot,
+                "cert_only_count": cert_only,
+                "cert_only_pp": 100.0 * cert_only / total_err,
+            })
+        sc_sweep[f"lt_{tau}_of_5"] = t_rows
+
+    # 4. Document-level bound distribution across all 5 models
+    bound_dist = {}
+    for m, mrows in sorted(by_model.items()):
+        bounds = [r["certificate_bound"] for r in mrows]
+        c = Counter(bounds)
+        n = len(bounds)
+        bound_dist[m] = {
+            "n_docs": n,
+            "b0": c.get(0, 0), "b0_pct": 100.0 * c.get(0, 0) / n,
+            "b1": c.get(1, 0), "b1_pct": 100.0 * c.get(1, 0) / n,
+            "b2": c.get(2, 0), "b2_pct": 100.0 * c.get(2, 0) / n,
+            "b_ge2": sum(v for k, v in c.items() if k >= 2),
+            "b_ge2_pct": 100.0 * sum(v for k, v in c.items() if k >= 2) / n,
+            "b_ge3": sum(v for k, v in c.items() if k >= 3),
+            "b_ge3_pct": 100.0 * sum(v for k, v in c.items() if k >= 3) / n,
+            "max": max(bounds),
+        }
+    glm_bounds = []
+    for idx in range(len(DOCS)):
+        ext = load("THUDM/GLM-4-32B-0414", idx)
+        if ext is not None and is_valid_extraction(ext):
+            v, _ = find_violations(ext, EMPIRICAL, "empirical")
+            glm_bounds.append(maximum_disjoint_lower_bound([x["he"] for x in v]))
+    c = Counter(glm_bounds)
+    n = len(glm_bounds)
+    bound_dist["GLM-4-32B"] = {
+        "n_docs": n,
+        "b0": c.get(0, 0), "b0_pct": 100.0 * c.get(0, 0) / n,
+        "b1": c.get(1, 0), "b1_pct": 100.0 * c.get(1, 0) / n,
+        "b2": c.get(2, 0), "b2_pct": 100.0 * c.get(2, 0) / n,
+        "b_ge2": sum(v for k, v in c.items() if k >= 2),
+        "b_ge2_pct": 100.0 * sum(v for k, v in c.items() if k >= 2) / n,
+        "b_ge3": sum(v for k, v in c.items() if k >= 3),
+        "b_ge3_pct": 100.0 * sum(v for k, v in c.items() if k >= 3) / n,
+        "max": max(glm_bounds),
+    }
+
+    return {
+        "signature_source_comparison": sig_comp,
+        "within_volume_stratum_triage": strat_triage,
+        "sc_threshold_sensitivity": sc_sweep,
+        "bound_distribution": bound_dist,
+    }
+
+
 def main() -> None:
     rows, _, _ = document_rows()
     results = {
@@ -885,6 +1138,7 @@ def main() -> None:
         "volume_triage_and_partial": volume_triage_and_partial(rows),
         "cluster_bootstrap_validation": cluster_bootstrap_validation(),
         "accounting_diagnostics": accounting_diagnostics(),
+        "audit_supplement": audit_supplement_diagnostics(rows),
     }
     out_path = OUT / "round2_analysis.json"
     out_path.write_text(json.dumps(results, indent=2, sort_keys=False), encoding="utf-8")

@@ -200,8 +200,8 @@
         },
         "relation_spurious_breakdown": {
           "both": 77,
-          "sc_only": 203,
           "neither": 74,
+          "sc_only": 203,
           "cert_only": 18
         }
       },
@@ -236,8 +236,8 @@
           "sc_only": 15
         },
         "relation_spurious_breakdown": {
-          "both": 92,
           "neither": 142,
+          "both": 92,
           "sc_only": 239,
           "cert_only": 52
         }
@@ -273,9 +273,9 @@
           "sc_only": 11
         },
         "relation_spurious_breakdown": {
-          "neither": 156,
           "cert_only": 53,
           "both": 83,
+          "neither": 156,
           "sc_only": 159
         }
       },
@@ -393,8 +393,8 @@
         },
         "relation_spurious_breakdown": {
           "both": 71,
-          "sc_only": 209,
           "neither": 74,
+          "sc_only": 209,
           "cert_only": 18
         }
       },
@@ -429,8 +429,8 @@
           "sc_only": 16
         },
         "relation_spurious_breakdown": {
-          "both": 90,
           "neither": 145,
+          "both": 90,
           "sc_only": 241,
           "cert_only": 49
         }
@@ -466,9 +466,9 @@
           "sc_only": 13
         },
         "relation_spurious_breakdown": {
-          "neither": 156,
           "cert_only": 53,
           "both": 76,
+          "neither": 156,
           "sc_only": 166
         }
       },
@@ -586,8 +586,8 @@
         },
         "relation_spurious_breakdown": {
           "both": 71,
-          "sc_only": 209,
           "neither": 74,
+          "sc_only": 209,
           "cert_only": 18
         }
       },
@@ -622,8 +622,8 @@
           "sc_only": 16
         },
         "relation_spurious_breakdown": {
-          "both": 87,
           "neither": 145,
+          "both": 87,
           "sc_only": 244,
           "cert_only": 49
         }
@@ -659,9 +659,9 @@
           "sc_only": 14
         },
         "relation_spurious_breakdown": {
-          "neither": 157,
           "cert_only": 52,
           "both": 74,
+          "neither": 157,
           "sc_only": 168
         }
       },
@@ -1931,6 +1931,517 @@
           "ambiguous_entity_names": 4,
           "abstained_ambiguous_relations": 30
         }
+      }
+    }
+  },
+  "audit_supplement": {
+    "signature_source_comparison": {
+      "empirical_18": {
+        "pairs": 1188,
+        "firing_pairs": 822,
+        "firing_rate": 0.6919191919191919,
+        "total_bound": 1161,
+        "mean_bound": 0.9772727272727273,
+        "validated": 2542,
+        "checkable": 2542,
+        "validation_rate": 1.0,
+        "detectable_errors": 3025,
+        "total_gold_errors": 12308,
+        "detectable_share": 0.24577510562235944,
+        "per_model": {
+          "Qwen2.5-14B": {
+            "firing_rate": 0.6565656565656566,
+            "total_bound": 273,
+            "mean_bound": 0.9191919191919192,
+            "validated": 632,
+            "checkable": 632,
+            "validation_rate": 1.0,
+            "detectable_errors": 722,
+            "total_gold_errors": 2909,
+            "detectable_share": 0.2481952561017532
+          },
+          "Qwen2.5-32B": {
+            "firing_rate": 0.6565656565656566,
+            "total_bound": 246,
+            "mean_bound": 0.8282828282828283,
+            "validated": 537,
+            "checkable": 537,
+            "validation_rate": 1.0,
+            "detectable_errors": 632,
+            "total_gold_errors": 2610,
+            "detectable_share": 0.2421455938697318
+          },
+          "Qwen2.5-72B": {
+            "firing_rate": 0.7205387205387206,
+            "total_bound": 345,
+            "mean_bound": 1.1616161616161615,
+            "validated": 682,
+            "checkable": 682,
+            "validation_rate": 1.0,
+            "detectable_errors": 839,
+            "total_gold_errors": 3491,
+            "detectable_share": 0.24033228301346318
+          },
+          "DeepSeek-V3": {
+            "firing_rate": 0.734006734006734,
+            "total_bound": 297,
+            "mean_bound": 1.0,
+            "validated": 691,
+            "checkable": 691,
+            "validation_rate": 1.0,
+            "detectable_errors": 832,
+            "total_gold_errors": 3298,
+            "detectable_share": 0.25227410551849605
+          }
+        }
+      },
+      "schema_only_18": {
+        "pairs": 1188,
+        "firing_pairs": 890,
+        "firing_rate": 0.7491582491582491,
+        "total_bound": 1306,
+        "mean_bound": 1.0993265993265993,
+        "validated": 2991,
+        "checkable": 3035,
+        "validation_rate": 0.985502471169687,
+        "detectable_errors": 3494,
+        "total_gold_errors": 12308,
+        "detectable_share": 0.28388040298992523,
+        "per_model": {
+          "Qwen2.5-14B": {
+            "firing_rate": 0.7474747474747475,
+            "total_bound": 316,
+            "mean_bound": 1.063973063973064,
+            "validated": 734,
+            "checkable": 738,
+            "validation_rate": 0.994579945799458,
+            "detectable_errors": 843,
+            "total_gold_errors": 2909,
+            "detectable_share": 0.28979030594706084
+          },
+          "Qwen2.5-32B": {
+            "firing_rate": 0.6902356902356902,
+            "total_bound": 262,
+            "mean_bound": 0.8821548821548821,
+            "validated": 603,
+            "checkable": 616,
+            "validation_rate": 0.9788961038961039,
+            "detectable_errors": 712,
+            "total_gold_errors": 2610,
+            "detectable_share": 0.2727969348659004
+          },
+          "Qwen2.5-72B": {
+            "firing_rate": 0.797979797979798,
+            "total_bound": 399,
+            "mean_bound": 1.3434343434343434,
+            "validated": 868,
+            "checkable": 877,
+            "validation_rate": 0.9897377423033067,
+            "detectable_errors": 1020,
+            "total_gold_errors": 3491,
+            "detectable_share": 0.292179891148668
+          },
+          "DeepSeek-V3": {
+            "firing_rate": 0.7609427609427609,
+            "total_bound": 329,
+            "mean_bound": 1.1077441077441077,
+            "validated": 786,
+            "checkable": 804,
+            "validation_rate": 0.9776119402985075,
+            "detectable_errors": 919,
+            "total_gold_errors": 3298,
+            "detectable_share": 0.27865372953305034
+          }
+        }
+      },
+      "definitional_5": {
+        "pairs": 1188,
+        "firing_pairs": 236,
+        "firing_rate": 0.19865319865319866,
+        "total_bound": 254,
+        "mean_bound": 0.2138047138047138,
+        "validated": 340,
+        "checkable": 340,
+        "validation_rate": 1.0,
+        "detectable_errors": 383,
+        "total_gold_errors": 12308,
+        "detectable_share": 0.031117972050698734,
+        "per_model": {
+          "Qwen2.5-14B": {
+            "firing_rate": 0.15488215488215487,
+            "total_bound": 49,
+            "mean_bound": 0.16498316498316498,
+            "validated": 74,
+            "checkable": 74,
+            "validation_rate": 1.0,
+            "detectable_errors": 88,
+            "total_gold_errors": 2909,
+            "detectable_share": 0.030250945342041938
+          },
+          "Qwen2.5-32B": {
+            "firing_rate": 0.20202020202020202,
+            "total_bound": 60,
+            "mean_bound": 0.20202020202020202,
+            "validated": 83,
+            "checkable": 83,
+            "validation_rate": 1.0,
+            "detectable_errors": 92,
+            "total_gold_errors": 2610,
+            "detectable_share": 0.03524904214559387
+          },
+          "Qwen2.5-72B": {
+            "firing_rate": 0.26936026936026936,
+            "total_bound": 89,
+            "mean_bound": 0.2996632996632997,
+            "validated": 119,
+            "checkable": 119,
+            "validation_rate": 1.0,
+            "detectable_errors": 133,
+            "total_gold_errors": 3491,
+            "detectable_share": 0.038097966198796906
+          },
+          "DeepSeek-V3": {
+            "firing_rate": 0.16835016835016836,
+            "total_bound": 56,
+            "mean_bound": 0.18855218855218855,
+            "validated": 64,
+            "checkable": 64,
+            "validation_rate": 1.0,
+            "detectable_errors": 70,
+            "total_gold_errors": 3298,
+            "detectable_share": 0.021224984839296544
+          }
+        }
+      }
+    },
+    "within_volume_stratum_triage": {
+      "k=25": {
+        "vol_only_mean": 16.552,
+        "vol_then_bound_mean": 16.619999999999997,
+        "two_stage_delta": 0.06799999999999784,
+        "within_quartile_random": 10.196936936936936,
+        "within_quartile_bound": 11.297178704336599,
+        "within_quartile_delta": 1.1002417673996625
+      },
+      "k=50": {
+        "vol_only_mean": 15.796423751686909,
+        "vol_then_bound_mean": 15.899999999999999,
+        "two_stage_delta": 0.10357624831308954,
+        "within_quartile_random": 10.261779279279281,
+        "within_quartile_bound": 11.229238917438959,
+        "within_quartile_delta": 0.9674596381596778
+      },
+      "k=100": {
+        "vol_only_mean": 14.244107142857143,
+        "vol_then_bound_mean": 14.243799825174825,
+        "two_stage_delta": -0.0003073176823171764,
+        "within_quartile_random": 10.375281531531531,
+        "within_quartile_bound": 11.083961841927067,
+        "within_quartile_delta": 0.7086803103955361
+      },
+      "q4_top25_per_model": {
+        "DeepSeek-V3": {
+          "q4_random": 14.986486486486486,
+          "q4_bound_top25": 15.283902439024391,
+          "delta": 0.2974159525379054
+        },
+        "Qwen2.5-14B": {
+          "q4_random": 14.783783783783784,
+          "q4_bound_top25": 15.08,
+          "delta": 0.29621621621621586
+        },
+        "Qwen2.5-32B": {
+          "q4_random": 13.364864864864865,
+          "q4_bound_top25": 13.714545454545455,
+          "delta": 0.3496805896805899
+        },
+        "Qwen2.5-72B": {
+          "q4_random": 16.68918918918919,
+          "q4_bound_top25": 17.72,
+          "delta": 1.0308108108108094
+        }
+      }
+    },
+    "sc_threshold_sensitivity": {
+      "lt_2_of_5": [
+        {
+          "model": "Qwen2.5-14B-Instruct",
+          "total_gold_errors": 541,
+          "sc_recall": 0.5674676524953789,
+          "sc_fpr": 0.0843520782396088,
+          "cert_recall": 0.31053604436229204,
+          "cert_coimplicated_rate": 0.22493887530562348,
+          "cert_only_count": 59,
+          "cert_only_pp": 10.905730129390019
+        },
+        {
+          "model": "Qwen2.5-32B-Instruct",
+          "total_gold_errors": 431,
+          "sc_recall": 0.5034802784222738,
+          "sc_fpr": 0.08160919540229886,
+          "cert_recall": 0.24129930394431554,
+          "cert_coimplicated_rate": 0.15172413793103448,
+          "cert_only_count": 37,
+          "cert_only_pp": 8.584686774941995
+        },
+        {
+          "model": "Qwen2.5-72B-Instruct",
+          "total_gold_errors": 616,
+          "sc_recall": 0.43506493506493504,
+          "sc_fpr": 0.060450819672131145,
+          "cert_recall": 0.2824675324675325,
+          "cert_coimplicated_rate": 0.18237704918032788,
+          "cert_only_count": 96,
+          "cert_only_pp": 15.584415584415584
+        },
+        {
+          "model": "DeepSeek-V3",
+          "total_gold_errors": 563,
+          "sc_recall": 0.3392539964476021,
+          "sc_fpr": 0.02938090241343127,
+          "cert_recall": 0.30550621669627,
+          "cert_coimplicated_rate": 0.17418677859391396,
+          "cert_only_count": 99,
+          "cert_only_pp": 17.58436944937833
+        },
+        {
+          "model": "GLM-4-32B-0414",
+          "total_gold_errors": 535,
+          "sc_recall": 0.5345794392523364,
+          "sc_fpr": 0.12183908045977011,
+          "cert_recall": 0.3401869158878505,
+          "cert_coimplicated_rate": 0.20114942528735633,
+          "cert_only_count": 87,
+          "cert_only_pp": 16.261682242990656
+        }
+      ],
+      "lt_3_of_5": [
+        {
+          "model": "Qwen2.5-14B-Instruct",
+          "total_gold_errors": 541,
+          "sc_recall": 0.7134935304990758,
+          "sc_fpr": 0.17237163814180928,
+          "cert_recall": 0.31053604436229204,
+          "cert_coimplicated_rate": 0.22493887530562348,
+          "cert_only_count": 33,
+          "cert_only_pp": 6.099815157116451
+        },
+        {
+          "model": "Qwen2.5-32B-Instruct",
+          "total_gold_errors": 431,
+          "sc_recall": 0.679814385150812,
+          "sc_fpr": 0.16091954022988506,
+          "cert_recall": 0.24129930394431554,
+          "cert_coimplicated_rate": 0.15172413793103448,
+          "cert_only_count": 24,
+          "cert_only_pp": 5.568445475638051
+        },
+        {
+          "model": "Qwen2.5-72B-Instruct",
+          "total_gold_errors": 616,
+          "sc_recall": 0.5714285714285714,
+          "sc_fpr": 0.11372950819672131,
+          "cert_recall": 0.2824675324675325,
+          "cert_coimplicated_rate": 0.18237704918032788,
+          "cert_only_count": 76,
+          "cert_only_pp": 12.337662337662337
+        },
+        {
+          "model": "DeepSeek-V3",
+          "total_gold_errors": 563,
+          "sc_recall": 0.46181172291296624,
+          "sc_fpr": 0.07135362014690451,
+          "cert_recall": 0.30550621669627,
+          "cert_coimplicated_rate": 0.17418677859391396,
+          "cert_only_count": 82,
+          "cert_only_pp": 14.564831261101244
+        },
+        {
+          "model": "GLM-4-32B-0414",
+          "total_gold_errors": 535,
+          "sc_recall": 0.6934579439252336,
+          "sc_fpr": 0.1735632183908046,
+          "cert_recall": 0.3401869158878505,
+          "cert_coimplicated_rate": 0.20114942528735633,
+          "cert_only_count": 53,
+          "cert_only_pp": 9.906542056074766
+        }
+      ],
+      "lt_4_of_5": [
+        {
+          "model": "Qwen2.5-14B-Instruct",
+          "total_gold_errors": 541,
+          "sc_recall": 0.8410351201478743,
+          "sc_fpr": 0.2628361858190709,
+          "cert_recall": 0.31053604436229204,
+          "cert_coimplicated_rate": 0.22493887530562348,
+          "cert_only_count": 21,
+          "cert_only_pp": 3.8817005545286505
+        },
+        {
+          "model": "Qwen2.5-32B-Instruct",
+          "total_gold_errors": 431,
+          "sc_recall": 0.777262180974478,
+          "sc_fpr": 0.25632183908045975,
+          "cert_recall": 0.24129930394431554,
+          "cert_coimplicated_rate": 0.15172413793103448,
+          "cert_only_count": 17,
+          "cert_only_pp": 3.9443155452436196
+        },
+        {
+          "model": "Qwen2.5-72B-Instruct",
+          "total_gold_errors": 616,
+          "sc_recall": 0.7126623376623377,
+          "sc_fpr": 0.2028688524590164,
+          "cert_recall": 0.2824675324675325,
+          "cert_coimplicated_rate": 0.18237704918032788,
+          "cert_only_count": 46,
+          "cert_only_pp": 7.467532467532467
+        },
+        {
+          "model": "DeepSeek-V3",
+          "total_gold_errors": 563,
+          "sc_recall": 0.5932504440497336,
+          "sc_fpr": 0.11227701993704092,
+          "cert_recall": 0.30550621669627,
+          "cert_coimplicated_rate": 0.17418677859391396,
+          "cert_only_count": 66,
+          "cert_only_pp": 11.72291296625222
+        },
+        {
+          "model": "GLM-4-32B-0414",
+          "total_gold_errors": 535,
+          "sc_recall": 0.8186915887850468,
+          "sc_fpr": 0.25632183908045975,
+          "cert_recall": 0.3401869158878505,
+          "cert_coimplicated_rate": 0.20114942528735633,
+          "cert_only_count": 33,
+          "cert_only_pp": 6.168224299065421
+        }
+      ],
+      "lt_5_of_5": [
+        {
+          "model": "Qwen2.5-14B-Instruct",
+          "total_gold_errors": 541,
+          "sc_recall": 0.922365988909427,
+          "sc_fpr": 0.46577017114914426,
+          "cert_recall": 0.31053604436229204,
+          "cert_coimplicated_rate": 0.22493887530562348,
+          "cert_only_count": 14,
+          "cert_only_pp": 2.587800369685767
+        },
+        {
+          "model": "Qwen2.5-32B-Instruct",
+          "total_gold_errors": 431,
+          "sc_recall": 0.8955916473317865,
+          "sc_fpr": 0.4114942528735632,
+          "cert_recall": 0.24129930394431554,
+          "cert_coimplicated_rate": 0.15172413793103448,
+          "cert_only_count": 5,
+          "cert_only_pp": 1.160092807424594
+        },
+        {
+          "model": "Qwen2.5-72B-Instruct",
+          "total_gold_errors": 616,
+          "sc_recall": 0.8457792207792207,
+          "sc_fpr": 0.30635245901639346,
+          "cert_recall": 0.2824675324675325,
+          "cert_coimplicated_rate": 0.18237704918032788,
+          "cert_only_count": 22,
+          "cert_only_pp": 3.5714285714285716
+        },
+        {
+          "model": "DeepSeek-V3",
+          "total_gold_errors": 563,
+          "sc_recall": 0.738898756660746,
+          "sc_fpr": 0.21825813221406087,
+          "cert_recall": 0.30550621669627,
+          "cert_coimplicated_rate": 0.17418677859391396,
+          "cert_only_count": 28,
+          "cert_only_pp": 4.9733570159857905
+        },
+        {
+          "model": "GLM-4-32B-0414",
+          "total_gold_errors": 535,
+          "sc_recall": 0.9046728971962616,
+          "sc_fpr": 0.41839080459770117,
+          "cert_recall": 0.3401869158878505,
+          "cert_coimplicated_rate": 0.20114942528735633,
+          "cert_only_count": 20,
+          "cert_only_pp": 3.7383177570093458
+        }
+      ]
+    },
+    "bound_distribution": {
+      "DeepSeek-V3": {
+        "n_docs": 297,
+        "b0": 79,
+        "b0_pct": 26.5993265993266,
+        "b1": 160,
+        "b1_pct": 53.872053872053876,
+        "b2": 42,
+        "b2_pct": 14.141414141414142,
+        "b_ge2": 58,
+        "b_ge2_pct": 19.52861952861953,
+        "b_ge3": 16,
+        "b_ge3_pct": 5.3872053872053876,
+        "max": 5
+      },
+      "Qwen2.5-14B": {
+        "n_docs": 297,
+        "b0": 102,
+        "b0_pct": 34.343434343434346,
+        "b1": 140,
+        "b1_pct": 47.138047138047135,
+        "b2": 37,
+        "b2_pct": 12.457912457912458,
+        "b_ge2": 55,
+        "b_ge2_pct": 18.51851851851852,
+        "b_ge3": 18,
+        "b_ge3_pct": 6.0606060606060606,
+        "max": 5
+      },
+      "Qwen2.5-32B": {
+        "n_docs": 297,
+        "b0": 102,
+        "b0_pct": 34.343434343434346,
+        "b1": 157,
+        "b1_pct": 52.861952861952865,
+        "b2": 29,
+        "b2_pct": 9.764309764309765,
+        "b_ge2": 38,
+        "b_ge2_pct": 12.794612794612794,
+        "b_ge3": 9,
+        "b_ge3_pct": 3.0303030303030303,
+        "max": 5
+      },
+      "Qwen2.5-72B": {
+        "n_docs": 297,
+        "b0": 83,
+        "b0_pct": 27.946127946127945,
+        "b1": 124,
+        "b1_pct": 41.75084175084175,
+        "b2": 62,
+        "b2_pct": 20.875420875420875,
+        "b_ge2": 90,
+        "b_ge2_pct": 30.303030303030305,
+        "b_ge3": 28,
+        "b_ge3_pct": 9.427609427609427,
+        "max": 5
+      },
+      "GLM-4-32B": {
+        "n_docs": 299,
+        "b0": 66,
+        "b0_pct": 22.073578595317727,
+        "b1": 136,
+        "b1_pct": 45.48494983277592,
+        "b2": 56,
+        "b2_pct": 18.729096989966557,
+        "b_ge2": 97,
+        "b_ge2_pct": 32.441471571906355,
+        "b_ge3": 41,
+        "b_ge3_pct": 13.7123745819398,
+        "max": 6
       }
     }
   }
