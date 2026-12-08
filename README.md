@@ -41,56 +41,55 @@ disjoint hyperedge packing turns the resulting violations into a conditional, go
 
 | Setting | Metric | Value |
 |---|---|---|
-| Hold-out signatures (disjoint document split) | out-of-sample validation | **99.8%** (3495 / 3501; exact 95% CI 99.63–99.94%) |
-| Manually specified schema signatures (**zero corpus**) | validation | **98.5%** (3076 / 3122; exact 95% CI 98.04–98.92%) |
-| Independent SciERC corpus | validation | **100%** (134 / 134; exact 95% CI 97.28–100%) |
-| Definitional-signature audit (4 models) | observed false positives | **0 / 340**; one-sided 95% upper bound **0.88%** |
-| Construction-aligned empirical diagnostic | observed false positives | **0 / 2547**; not treated as independent validation |
-| Author-verified alignment sample | manual adjudication of 67 automatic abstentions | **37 uniquely resolved (37/37 contained a gold-measured error), 29 unmatched, 1 ambiguous**; diagnostic only |
-| Cross-architecture control (GLM-4-32B) | observed false positives | **0 / 1085** over 300/300 valid documents |
-| Four primary models | exact certificate-bound total | **1,163** (273 + 247 + 346 + 297) |
-| Cross-architecture control (GLM-4-32B) | exact certificate-bound total | **395** over 300 documents |
+| Hold-out signatures (disjoint document split) | out-of-sample validation | **99.8%** (3,487 / 3,493; working 95% CI 99.63–99.94%, cluster-boot 99.60–100%) |
+| Manually specified schema signatures (**zero corpus**) | validation | **98.5%** (3,071 / 3,117; working 95% CI 98.04–98.92%, cluster-boot 97.55–99.31%) |
+| Base-rate & permutation controls (297 common docs) | schema-only lift over 74.5% base / 82.0% PID-stratified / 74.7% permuted | **+24.0 pp** (cluster-boot 95% CI 21.9–26.2 pp; permutation $p < 0.001$) |
+| Independent SciERC corpus | validation (checkable subset) | **100%** (134 / 134; working 95% CI 97.28–100%; 127/261 uncheckable, assumption-free range 51.3–100%; runtime/checkable bound 159 / 93) |
+| Definitional-signature audit (4 models) | checkable disagreements | **0 / 340**; working one-sided 95% binomial upper bound **0.88%** |
+| Construction-aligned empirical diagnostic | checkable disagreements | **0 / 2,542**; not treated as independent validation |
+| Dual-annotator alignment audit (67 rows, 33 docs) | blinded IAA (Jiaxuan Li & Qingjie Hou) | **59/67** 3-class ($\kappa = 0.776$, cluster CI 0.616–0.911); **61/67** binary ($\kappa = 0.819$, CI 0.649–0.947); 34/34 jointly resolved errors |
+| Cross-architecture control (GLM-4-32B) | checkable disagreements | **0 / 1,079** over **299 / 300** valid documents (doc 68 abstains; detectable **31.75%**) |
+| Four primary models | exact runtime bound total (= exact transversal) | **1,161** (273 + 246 + 345 + 297 across all 1,188 doc–model pairs) |
+| Cross-architecture control (GLM-4-32B) | exact runtime bound total | **393** over 299 valid documents (1,132 unique hyperedges) |
 | Firing rate (empirical signatures) | documents with a non-zero bound | **66–73%** |
-| Detectable class | share of gold-verifiable emitted errors participating in conflicts | **24.1–25.2%** |
-| Qwen2.5-32B self-consistency | unique visible errors recurring in at least 3 of 5 decodes | **28 / 102 = 27.5%** (exact 95% CI 19.1–37.2%) |
-| Five-model self-consistency | stable visible-error range (50 documents/model, 5 decodes) | **19.6–50.6%** (14B 19.6%, 32B 27.5%, 72B 44.0%, DeepSeek 50.6%, GLM 24.2%) |
-| Weak-model cliff | Qwen2.5-7B valid structured output | **15 / 247 cached outputs = 6.1%** |
+| Implicated error class | share of gold-verifiable emitted errors in conflicts | **24.0–25.2%** |
+| Deployable hold-out certificate vs. $K=5$ SC (50-doc prefix; GLM 45 complete) | additional errors implicated by 1-decode conflict sets | **+5.6 to +14.6 pp** (14B +6.1, 32B +5.6, 72B +12.3, DeepSeek +14.6, GLM +9.9; SC FPR 7.1–17.4%, Cert co-impl. 15.2–22.5%) |
+| Five-model empirical mechanism check | stable implicated errors recurring $\ge 3/5$ | **19.6–50.6%** (14B 19.6%, 32B 24.7% [24/97], 72B 44.2%, DeepSeek 50.6%, GLM 29.7% [45 docs]) |
+| Weak-model cliff | Qwen2.5-7B unified valid structured output | **2 / 247 cached outputs = 0.8%** |
 
 ![Valid-output rate, certificate firing rate, and gold validation across the model-capability gradient](result/figs/F2_gradient.png)
 
-*Figure 2: The weak-model failure is structural; every checkable in-source violation from each
-usable extractor contains a gold-measured error, and firing is 66–73%.*
+*Figure 2: The weak-model failure is structural (Qwen2.5-7B: 2/247 = 0.8% valid); every checkable in-source violation from each usable extractor contains a gold-measured error, and firing is 66–73%.*
 
 | Checkable violations and retrospective validation | Detectable error class |
 |:---:|:---:|
-| ![Checkable violations under relation-signature and definitional constraints](result/figs/F3_soundness.png) | ![Certifiable and internally consistent shares of gold-measured errors](result/figs/F6_detectable.png) |
+| ![Checkable violations under relation-signature and definitional constraints](result/figs/F3_soundness.png) | ![Implicated and unflagged shares of gold-measured errors](result/figs/F6_detectable.png) |
 
 *Figures 3 and 6: Figure 3 compares definitional, disjoint-document, schema-only, and independent-corpus
-validation. The 0/340 definitional result has a one-sided 95% false-positive-rate upper bound of 0.88%.
-By construction, the certificate exposes only the internally inconsistent 24.1–25.2% of gold-verifiable
+validation. The 0/340 definitional result has a working one-sided 95% binomial disagreement upper bound of 0.88%.
+By construction, the certificate implicates only the internally inconsistent 24.0–25.2% of gold-verifiable
 emitted errors.*
 
 Evaluation runs on **297 Re-DocRED documents** on which all four usable extractors produce valid
-structured output. DeepSeek-V3 was re-queried over the full 300-document dev split (299 valid
-outputs, one empty), so no extractor's coverage is partial in the released data.
+structured output under the unified declared-schema parser (`is_valid_extraction` in `code/common.py`, shared identically by `code/audit_output.py` and all evaluation scripts). Both the CLI and all scripts abstain on malformed/truncated outputs and on relations touching entity names emitted with multiple conflicting types (8 entity-name instances across 8 document–model pairs spanning 4 distinct documents; entity-order reversal verified invariant across all 1,498 valid Re-DocRED document–model pairs and all 150 SciERC documents). DeepSeek-V3 was re-queried over the full 300-document dev split (299 valid outputs, one truncated empty).
 
-The Qwen2.5-7B release contains 247 cache entries: 15 valid outputs, 111 explicit error records,
-and 121 records without usable entities or relations. The remaining 53 planned indices have no
+The Qwen2.5-7B release contains 247 cache entries: 2 valid outputs (0.8%), 111 explicit error records,
+109 length-truncated empty records, and 25 malformed records lacking valid `entities`/`relations` entries. The remaining 53 planned indices (in 244–299, with indices 246, 248, and 251 still present) have no
 cache file and are excluded from the valid-output denominator. Their status is recorded in
-`result/revision/qwen7b_output_accounting.csv`. Across the four primary models, 2,769 empirical
-violation records induce 2,755 unique conflict hyperedges after identical edges are deduplicated.
+`result/revision/qwen7b_output_accounting.csv`. Across the four primary models, 2,764 empirical
+violation records induce 2,750 unique conflict hyperedges after 14 exact duplicate records across 10 document–model pairs are deduplicated.
 
 Retrospective constraint-validation is **99.8%** for disjoint-document signatures, **98.5%** for a fully
 corpus-independent schema, and **100%** for 134 checkable violations on independently annotated
-SciERC. The 0/2547 empirical result shares an annotation family between
+SciERC (with 127/261 uncheckable, constraining overall SciERC validation to 51.3–100% without assumptions). The 0/2,542 empirical result shares an annotation family between
 signature construction and validation, so it is reported only as a construction-aligned diagnostic. The theorem
-(`#errors ≥ maximum vertex-disjoint hyperedge packing`) holds on every document and the exact
+(`#errors ≥ maximum vertex-disjoint hyperedge packing`) holds on the gold-checkable subgraph of every document under valid rules, and the exact
 solver is separately checked against exhaustive enumeration on 500 random conflict hypergraphs.
 
 Candidate functional rules are not used in any certified result: only **415/449** checkable clashes
-contained a gold-measured spurious relation (**92.4%**, exact 95% CI 89.6–94.7%). An exact
+contained a gold-measured spurious relation (**92.4%**, working binomial 95% CI 89.6–94.7%, 297-document cluster-bootstrap 95% CI 84.2–97.5%). An exact
 minimum-hitting-set audit also found that the transversal and packing bounds coincide on all **1,188**
-Re-DocRED document-model pairs. Reproduce these checks with `code/validate_functional.py` and
+Re-DocRED document–model pairs (**1,161** vs. **1,161**). Reproduce these checks with `code/validate_functional.py` and
 `code/analyze_transversal.py`; their machine-readable outputs are in `result/revision/`.
 
 ![Per-document certificate bound and review-prioritization curve](result/figs/F9_triage.png)
@@ -112,14 +111,16 @@ gold types conflict. Re-DocRED is identified by DOI
 [`10.18653/v1/2022.emnlp-main.580`](https://doi.org/10.18653/v1/2022.emnlp-main.580).
 SciERC is identified by DOI [`10.18653/v1/D18-1360`](https://doi.org/10.18653/v1/D18-1360).
 
-The author-verified workbook [`result/revision/gold_id_manual_audit_67.xlsx`](result/revision/gold_id_manual_audit_67.xlsx)
-records manual decisions for the stratified sample of 67 automatic alignment
-abstentions. The same completed row-level audit is available as
-[`result/revision/gold_id_manual_audit_67.csv`](result/revision/gold_id_manual_audit_67.csv)
-for direct inspection. Manual review uniquely aligned 37 rows, found no corresponding
-annotated entity in 29, and left one genuinely ambiguous. All 37 uniquely
-aligned rows contained a gold-measured error. This sample is a diagnostic and
-is not added to the automated same-corpus tally.
+The dual-annotator workbook [`result/revision/gold_id_manual_audit_67_dual.xlsx`](result/revision/gold_id_manual_audit_67_dual.xlsx)
+(and [`result/revision/gold_id_manual_audit_67_dual.csv`](result/revision/gold_id_manual_audit_67_dual.csv))
+records independent blinded decisions by Annotator 1 (Jiaxuan Li) and Annotator 2 (Qingjie Hou) for the
+stratified sample of 67 automatic alignment abstentions spanning 33 unique documents (preserving both
+raw pre-correction and verified Annotator 2 entries; verified offline by `code/analyze_dual_audit_67.py`).
+Pre-adjudication agreement was 59/67 ($\kappa = 0.776$, 33-doc cluster-bootstrap 95% CI 0.616–0.911) across
+three classes and 61/67 ($\kappa = 0.819$, CI 0.649–0.947) on binary resolvability, with 32/34 raw blinded
+exact-ID match (33/34 after Annotator 2 corrected clerical slips on rows 45 and 47). All 37 rows resolved
+by Annotator 1, all 37 resolved by Annotator 2, and all 34 jointly resolved rows contained a gold-measured
+error. This sample is a supplementary diagnostic and is not added to the automated same-corpus tally.
 
 ```bash
 # Setup
@@ -218,6 +219,10 @@ consistency_certificates/
 │   ├── ablation_schema.py  # schema-only (zero-corpus) signature ablation (98.5%)
 │   ├── make_figures.py     # legacy figures (gradient, self-consistency, triage)
 │   ├── make_figure1_svg.py # editable IEEE-style concept schematic (F1)
+│   ├── analyze_round2.py   # base-rate/permutation, hold-out SC comparison, volume triage, cluster bootstrap
+│   ├── analyze_dual_audit_67.py # 67-row blinded dual-annotator IAA (33-doc cluster bootstrap)
+│   ├── draw_figure1.py     # isometric concept schematic (F1)
+│   ├── update_round2_figures.py # regenerates F1, F8 (hold-out SC), and F9 (volume triage)
 │   ├── make_figures_nature.py # Nature-style statistical figures (F2-F11)
 │   └── make_figures_pub.py # publication figures F1-F11 (svg + pdf + png)
 ├── data/                   # input data

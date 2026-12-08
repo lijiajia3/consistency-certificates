@@ -165,7 +165,14 @@ def is_valid_scierc_extraction(extraction) -> bool:
         isinstance(e, dict) and e.get("name") and e.get("type") in SCIERC_TYPES
         for e in extraction["entities"]
     )
-    return bool(has_valid_entity or extraction["relations"])
+    has_valid_relation = any(
+        isinstance(r, dict)
+        and relation_label(r.get("relation"))
+        and r.get("head")
+        and r.get("tail")
+        for r in extraction["relations"]
+    )
+    return bool(has_valid_entity or has_valid_relation)
 
 
 def find_violations(extraction: dict, signatures: dict[str, set[tuple[str, str]]]):

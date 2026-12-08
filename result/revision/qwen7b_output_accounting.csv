@@ -8,7 +8,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 6,Soccer Academy,0006.json,True,cached_unusable,True,False
 7,ROKETSAN,0007.json,True,cached_unusable,True,False
 8,The Sacramento Bee,0008.json,True,cached_unusable,True,False
-9,Cambodia–Vietnam Friendship Monument,0009.json,True,valid,True,True
+9,Cambodia–Vietnam Friendship Monument,0009.json,True,cached_unusable,True,False
 10,Paul Desmarais Jr.,0010.json,True,cached_error,True,False
 11,Mola di Bari,0011.json,True,cached_error,True,False
 12,"Westmere, New York",0012.json,True,cached_unusable,True,False
@@ -229,7 +229,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 227,The Two Mrs. Nahasapeemapetilons,0227.json,True,cached_error,True,False
 228,Daniel Ajayi-Adeniran,0228.json,True,cached_error,True,False
 229,Ocean Waves (film),0229.json,True,cached_error,True,False
-230,Mavis Grind,0230.json,True,valid,True,True
+230,Mavis Grind,0230.json,True,cached_unusable,True,False
 231,Ages of consent in Oceania,0231.json,True,cached_error,True,False
 232,Trane's Blues,0232.json,True,cached_unusable,True,False
 233,Hooshang Seyhoun,0233.json,True,cached_error,True,False

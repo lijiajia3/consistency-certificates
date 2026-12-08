@@ -56,7 +56,14 @@ def is_valid_extraction(ext):
         isinstance(e, dict) and e.get("type") in TYPES and e.get("name")
         for e in entities
     )
-    return bool(has_valid_entity or relations)
+    has_valid_relation = any(
+        isinstance(r, dict)
+        and NAME2PID.get(r.get("relation"))
+        and r.get("head")
+        and r.get("tail")
+        for r in relations
+    )
+    return bool(has_valid_entity or has_valid_relation)
 
 
 def extract_entity_types(ext):

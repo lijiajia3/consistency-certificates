@@ -1,5 +1,5 @@
 model,evaluated_documents,valid_documents,valid_output_rate,relations,documents_firing,conflict_hyperedges,certificate_bound_total,certificate_bound_mean_per_evaluated_document,certificate_bound_max,gold_verifiable_errors,detectable_errors,detectable_fraction
-Qwen2.5-7B,247,4,0.016194331983805668,4,0,0,0,0.0,0,0,0,nan
+Qwen2.5-7B,247,2,0.008097165991902834,4,0,0,0,0.0,0,0,0,nan
 Qwen2.5-14B,297,297,1.0,3683,195,657,273,0.9191919191919192,5,2909,722,0.2481952561017532
 Qwen2.5-32B,297,297,1.0,3414,195,570,246,0.8282828282828283,5,2610,632,0.2421455938697318
 Qwen2.5-72B,297,297,1.0,4557,214,771,345,1.1616161616161615,5,3491,839,0.24033228301346318

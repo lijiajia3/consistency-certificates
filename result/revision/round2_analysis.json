@@ -162,10 +162,10 @@
           "neither": 31
         },
         "relation_spurious_breakdown": {
-          "cert_only": 17,
-          "neither": 91,
           "both": 127,
-          "sc_only": 237
+          "neither": 91,
+          "sc_only": 237,
+          "cert_only": 17
         }
       },
       {
@@ -199,8 +199,8 @@
           "cert_only": 6
         },
         "relation_spurious_breakdown": {
-          "neither": 74,
           "both": 77,
+          "neither": 74,
           "sc_only": 203,
           "cert_only": 18
         }
@@ -355,10 +355,10 @@
           "neither": 32
         },
         "relation_spurious_breakdown": {
-          "cert_only": 16,
-          "neither": 92,
           "both": 119,
-          "sc_only": 245
+          "neither": 92,
+          "sc_only": 245,
+          "cert_only": 16
         }
       },
       {
@@ -392,8 +392,8 @@
           "cert_only": 6
         },
         "relation_spurious_breakdown": {
-          "neither": 74,
           "both": 71,
+          "neither": 74,
           "sc_only": 209,
           "cert_only": 18
         }
@@ -548,10 +548,10 @@
           "neither": 32
         },
         "relation_spurious_breakdown": {
-          "cert_only": 16,
-          "neither": 92,
           "both": 119,
-          "sc_only": 245
+          "neither": 92,
+          "sc_only": 245,
+          "cert_only": 16
         }
       },
       {
@@ -585,8 +585,8 @@
           "cert_only": 6
         },
         "relation_spurious_breakdown": {
-          "neither": 74,
           "both": 71,
+          "neither": 74,
           "sc_only": 209,
           "cert_only": 18
         }
@@ -1890,8 +1890,8 @@
       "entity_order_invariance_passed": true,
       "per_model": {
         "Qwen2.5-7B-Instruct": {
-          "valid": 4,
-          "schema_abstained": 243,
+          "valid": 2,
+          "schema_abstained": 245,
           "ambiguous_name_docs": 0,
           "ambiguous_entity_names": 0,
           "abstained_ambiguous_relations": 0

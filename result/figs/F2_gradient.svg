@@ -162,7 +162,7 @@ L -2.5 0
     </g>
    </g>
    <g id="line2d_11">
-    <path d="M 81.199321 151.120483
+    <path d="M 81.199321 152.097271
 L 164.578631 33.244948
 L 247.957942 32.440725
 L 331.337252 32.440725
@@ -177,7 +177,7 @@ z
 " style="stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
     </defs>
     <g clip-path="url(#p1157e8238f)">
-     <use xlink:href="#mdfcbaa8f33" x="81.199321" y="151.120483" style="fill: #a7a9ac; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
+     <use xlink:href="#mdfcbaa8f33" x="81.199321" y="152.097271" style="fill: #a7a9ac; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
      <use xlink:href="#mdfcbaa8f33" x="164.578631" y="33.244948" style="fill: #a7a9ac; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
      <use xlink:href="#mdfcbaa8f33" x="247.957942" y="32.440725" style="fill: #a7a9ac; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
      <use xlink:href="#mdfcbaa8f33" x="331.337252" y="32.440725" style="fill: #a7a9ac; stroke: #ffffff; stroke-width: 0.5; stroke-linejoin: miter"/>
@@ -245,7 +245,7 @@ L 432.851563 153.074059
     <text style="font-size: 6.5px; font-family: 'DejaVu Sans'; fill: #d55e00" transform="translate(67.870259 117.491608)">collapse</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a7a9ac" x="81.199321" y="145.088816" transform="rotate(-0 81.199321 145.088816)">2%</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a7a9ac" x="81.199321" y="146.065604" transform="rotate(-0 81.199321 146.065604)">1%</text>
    </g>
    <g id="text_14">
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #009e73" x="164.578631" y="28.580459" transform="rotate(-0 164.578631 28.580459)">100% val.</text>

@@ -292,8 +292,8 @@
       "gold_verifiable_errors": 0,
       "model": "Qwen2.5-7B",
       "relations": 4,
-      "valid_documents": 4,
-      "valid_output_rate": 0.016194331983805668
+      "valid_documents": 2,
+      "valid_output_rate": 0.008097165991902834
     },
     {
       "certificate_bound_max": 5,
@@ -488,8 +488,8 @@
   "qwen7b_output_accounting": {
     "absent": 53,
     "cached_error": 111,
-    "cached_unusable": 132,
-    "valid": 4
+    "cached_unusable": 134,
+    "valid": 2
   },
   "schema_unsound_cases": 46
 }
