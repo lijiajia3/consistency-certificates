@@ -10,7 +10,7 @@ import csv
 import json, os
 from itertools import product
 from common import (REL_NAME, find_violations, disjoint_lower_bound,
-                    validate_against_gold, TYPES, ROOT)
+                    validate_against_gold, is_valid_extraction, TYPES, ROOT)
 
 DOCS = json.load(open(os.path.join(ROOT, "data", "redocred_dev_300.json")))
 EMP = json.load(open(os.path.join(ROOT, "data", "relations.json")))
@@ -75,10 +75,7 @@ def load(m, i):
 
 
 def valid(ext):
-    if ext is None or ext.get("_error"):
-        return False
-    ents = [e for e in ext.get("entities", []) if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-    return bool(ents or ext.get("relations"))
+    return is_valid_extraction(ext)
 
 
 def run(sigs):

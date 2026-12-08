@@ -1,16 +1,16 @@
 {
   "alignment_selection_effect": [
     {
-      "checkable": 2547,
+      "checkable": 2542,
       "group": "ALL",
-      "mean_document_relations_checkable": 15.647035728307813,
+      "mean_document_relations_checkable": 15.653422501966956,
       "mean_document_relations_uncheckable": 16.954954954954953,
       "pid": "",
       "relation": "all relations",
       "scope": "overall",
       "uncheckable": 222,
-      "uncheckable_rate": 0.08017334777898158,
-      "violations": 2769
+      "uncheckable_rate": 0.08031837916063676,
+      "violations": 2764
     },
     {
       "checkable": 691,
@@ -37,28 +37,28 @@
       "violations": 667
     },
     {
-      "checkable": 540,
+      "checkable": 537,
       "group": "Qwen2.5-32B",
-      "mean_document_relations_checkable": 13.13888888888889,
+      "mean_document_relations_checkable": 13.156424581005586,
       "mean_document_relations_uncheckable": 12.666666666666666,
       "pid": "",
       "relation": "all relations",
       "scope": "model",
       "uncheckable": 33,
-      "uncheckable_rate": 0.05759162303664921,
-      "violations": 573
+      "uncheckable_rate": 0.05789473684210526,
+      "violations": 570
     },
     {
-      "checkable": 684,
+      "checkable": 682,
       "group": "Qwen2.5-72B",
-      "mean_document_relations_checkable": 17.91812865497076,
+      "mean_document_relations_checkable": 17.923753665689148,
       "mean_document_relations_uncheckable": 18.877777777777776,
       "pid": "",
       "relation": "all relations",
       "scope": "model",
       "uncheckable": 90,
-      "uncheckable_rate": 0.11627906976744186,
-      "violations": 774
+      "uncheckable_rate": 0.11658031088082901,
+      "violations": 772
     },
     {
       "checkable": 67,
@@ -73,16 +73,16 @@
       "violations": 73
     },
     {
-      "checkable": 34,
+      "checkable": 32,
       "group": "P131",
-      "mean_document_relations_checkable": 15.205882352941176,
+      "mean_document_relations_checkable": 15.53125,
       "mean_document_relations_uncheckable": 12.666666666666666,
       "pid": "P131",
       "relation": "located in the administrative territorial entity",
       "scope": "relation",
       "uncheckable": 3,
-      "uncheckable_rate": 0.08108108108108109,
-      "violations": 37
+      "uncheckable_rate": 0.08571428571428572,
+      "violations": 35
     },
     {
       "checkable": 798,
@@ -193,28 +193,28 @@
       "violations": 62
     },
     {
-      "checkable": 192,
+      "checkable": 191,
       "group": "P495",
-      "mean_document_relations_checkable": 14.963541666666666,
+      "mean_document_relations_checkable": 14.989528795811518,
       "mean_document_relations_uncheckable": 15.5,
       "pid": "P495",
       "relation": "country of origin",
       "scope": "relation",
       "uncheckable": 18,
-      "uncheckable_rate": 0.08571428571428572,
-      "violations": 210
+      "uncheckable_rate": 0.0861244019138756,
+      "violations": 209
     },
     {
-      "checkable": 221,
+      "checkable": 219,
       "group": "P527",
-      "mean_document_relations_checkable": 16.683257918552037,
+      "mean_document_relations_checkable": 16.689497716894977,
       "mean_document_relations_uncheckable": 17.816901408450704,
       "pid": "P527",
       "relation": "has part",
       "scope": "relation",
       "uncheckable": 71,
-      "uncheckable_rate": 0.24315068493150685,
-      "violations": 292
+      "uncheckable_rate": 0.24482758620689654,
+      "violations": 290
     },
     {
       "checkable": 15,
@@ -286,14 +286,14 @@
       "certificate_bound_total": 0,
       "conflict_hyperedges": 0,
       "detectable_errors": 0,
-      "detectable_fraction": 0.0,
+      "detectable_fraction": NaN,
       "documents_firing": 0,
       "evaluated_documents": 247,
-      "gold_verifiable_errors": 3,
+      "gold_verifiable_errors": 0,
       "model": "Qwen2.5-7B",
       "relations": 4,
-      "valid_documents": 15,
-      "valid_output_rate": 0.06072874493927125
+      "valid_documents": 4,
+      "valid_output_rate": 0.016194331983805668
     },
     {
       "certificate_bound_max": 5,
@@ -312,14 +312,14 @@
     },
     {
       "certificate_bound_max": 5,
-      "certificate_bound_mean_per_evaluated_document": 0.8316498316498316,
-      "certificate_bound_total": 247,
-      "conflict_hyperedges": 573,
-      "detectable_errors": 637,
-      "detectable_fraction": 0.24396782841823056,
-      "documents_firing": 196,
+      "certificate_bound_mean_per_evaluated_document": 0.8282828282828283,
+      "certificate_bound_total": 246,
+      "conflict_hyperedges": 570,
+      "detectable_errors": 632,
+      "detectable_fraction": 0.2421455938697318,
+      "documents_firing": 195,
       "evaluated_documents": 297,
-      "gold_verifiable_errors": 2611,
+      "gold_verifiable_errors": 2610,
       "model": "Qwen2.5-32B",
       "relations": 3414,
       "valid_documents": 297,
@@ -327,14 +327,14 @@
     },
     {
       "certificate_bound_max": 5,
-      "certificate_bound_mean_per_evaluated_document": 1.164983164983165,
-      "certificate_bound_total": 346,
-      "conflict_hyperedges": 773,
-      "detectable_errors": 842,
-      "detectable_fraction": 0.2411225658648339,
+      "certificate_bound_mean_per_evaluated_document": 1.1616161616161615,
+      "certificate_bound_total": 345,
+      "conflict_hyperedges": 771,
+      "detectable_errors": 839,
+      "detectable_fraction": 0.24033228301346318,
       "documents_firing": 214,
       "evaluated_documents": 297,
-      "gold_verifiable_errors": 3492,
+      "gold_verifiable_errors": 3491,
       "model": "Qwen2.5-72B",
       "relations": 4557,
       "valid_documents": 297,
@@ -357,45 +357,45 @@
     },
     {
       "certificate_bound_max": 6,
-      "certificate_bound_mean_per_evaluated_document": 1.3166666666666667,
-      "certificate_bound_total": 395,
-      "conflict_hyperedges": 1142,
-      "detectable_errors": 1181,
-      "detectable_fraction": 0.3197076340010828,
-      "documents_firing": 234,
+      "certificate_bound_mean_per_evaluated_document": 1.31,
+      "certificate_bound_total": 393,
+      "conflict_hyperedges": 1132,
+      "detectable_errors": 1170,
+      "detectable_fraction": 0.3175033921302578,
+      "documents_firing": 233,
       "evaluated_documents": 300,
-      "gold_verifiable_errors": 3694,
+      "gold_verifiable_errors": 3685,
       "model": "GLM-4-32B",
-      "relations": 4905,
-      "valid_documents": 300,
-      "valid_output_rate": 1.0
+      "relations": 4893,
+      "valid_documents": 299,
+      "valid_output_rate": 0.9966666666666667
     }
   ],
   "constraint_sensitivity": {
     "holdout": {
       "affected_documents": 38,
-      "bound": 1418,
+      "bound": 1416,
       "documents": 1197,
-      "filtered_bound": 1379,
+      "filtered_bound": 1377,
       "repeated_unsafe_edges": 55
     },
     "in_source": {
       "affected_documents": 0,
-      "bound": 1163,
+      "bound": 1161,
       "documents": 1188,
-      "filtered_bound": 1163,
+      "filtered_bound": 1161,
       "repeated_unsafe_edges": 0
     },
     "schema_only": {
       "affected_documents": 78,
-      "bound": 1325,
+      "bound": 1322,
       "documents": 1197,
-      "filtered_bound": 1241,
+      "filtered_bound": 1238,
       "repeated_unsafe_edges": 78
     }
   },
   "document_model_pairs": 1188,
-  "empirical_checkable": 2547,
+  "empirical_checkable": 2542,
   "empirical_unsound": 0,
   "holdout_unsound_cases": 6,
   "legacy_uncheckable_violations": 188,
@@ -423,42 +423,42 @@
     },
     {
       "certificate_bound_max": 5,
-      "certificate_bound_mean": 0.8316498316498316,
-      "certificate_bound_total": 247,
-      "checkable_violations": 540,
-      "conflict_hyperedges": 573,
+      "certificate_bound_mean": 0.8282828282828283,
+      "certificate_bound_total": 246,
+      "checkable_violations": 537,
+      "conflict_hyperedges": 570,
       "documents": 297,
-      "documents_firing": 196,
-      "gold_verifiable_errors": 2611,
+      "documents_firing": 195,
+      "gold_verifiable_errors": 2610,
       "maximum_component_hyperedges": 12,
       "maximum_vertex_degree": 12,
-      "mean_largest_component_hyperedges": 1.7845117845117846,
-      "mean_maximum_vertex_degree": 1.7373737373737375,
-      "mean_overlap_density": 0.35496256455852415,
+      "mean_largest_component_hyperedges": 1.7744107744107744,
+      "mean_maximum_vertex_degree": 1.7272727272727273,
+      "mean_overlap_density": 0.3515955611915208,
       "model": "Qwen2.5-32B",
       "relations": 3414,
-      "spearman_bound_error": 0.33665807828095556,
+      "spearman_bound_error": 0.33268727318363034,
       "tightness_median": 0.08333333333333333,
       "tightness_q1": 0.0,
       "tightness_q3": 0.1464285714285714
     },
     {
       "certificate_bound_max": 5,
-      "certificate_bound_mean": 1.164983164983165,
-      "certificate_bound_total": 346,
-      "checkable_violations": 684,
-      "conflict_hyperedges": 773,
+      "certificate_bound_mean": 1.1616161616161615,
+      "certificate_bound_total": 345,
+      "checkable_violations": 682,
+      "conflict_hyperedges": 771,
       "documents": 297,
       "documents_firing": 214,
-      "gold_verifiable_errors": 3492,
+      "gold_verifiable_errors": 3491,
       "maximum_component_hyperedges": 15,
       "maximum_vertex_degree": 15,
-      "mean_largest_component_hyperedges": 2.242424242424242,
-      "mean_maximum_vertex_degree": 2.026936026936027,
-      "mean_overlap_density": 0.3682542859310536,
+      "mean_largest_component_hyperedges": 2.239057239057239,
+      "mean_maximum_vertex_degree": 2.0235690235690234,
+      "mean_overlap_density": 0.36713195147538585,
       "model": "Qwen2.5-72B",
       "relations": 4557,
-      "spearman_bound_error": 0.3509310947365131,
+      "spearman_bound_error": 0.34724990736915057,
       "tightness_median": 0.08333333333333333,
       "tightness_q1": 0.0,
       "tightness_q3": 0.13636363636363635
@@ -488,8 +488,8 @@
   "qwen7b_output_accounting": {
     "absent": 53,
     "cached_error": 111,
-    "cached_unusable": 121,
-    "valid": 15
+    "cached_unusable": 132,
+    "valid": 4
   },
   "schema_unsound_cases": 46
 }

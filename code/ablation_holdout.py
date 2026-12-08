@@ -7,7 +7,7 @@ This directly answers the circular-construction objection to the zero-false-posi
 """
 import json, os
 from collections import defaultdict
-from common import find_violations, validate_against_gold, NAME2PID, TYPES, ROOT
+from common import find_violations, is_valid_extraction, validate_against_gold, NAME2PID, TYPES, ROOT
 
 DOCS = json.load(open(os.path.join(ROOT, "data", "redocred_dev_300.json")))
 SIGS_FULL = json.load(open(os.path.join(ROOT, "data", "relations.json")))
@@ -28,10 +28,7 @@ def load(m, i):
 
 
 def valid(ext):
-    if ext is None or ext.get("_error"):
-        return False
-    ents = [e for e in ext.get("entities", []) if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-    return bool(ents or ext.get("relations"))
+    return is_valid_extraction(ext)
 
 
 def derive_sigs(doc_idx):

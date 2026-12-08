@@ -53,10 +53,12 @@ from common import (
     ROOT,
     TYPES,
     align_gold_entity,
+    extract_entity_types,
     find_functional_violations,
     find_violations,
     gold_error_records,
     gold_relation_ids,
+    is_valid_extraction,
     norm,
     validate_against_gold,
 )
@@ -100,11 +102,7 @@ def base_rate_control() -> dict:
             ext = load(m, idx)
             doc = DOCS[idx]
             grel = gold_relation_ids(doc)
-            etype = {
-                norm(e["name"]): e["type"]
-                for e in ext.get("entities", [])
-                if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")
-            }
+            etype, _ = extract_entity_types(ext)
             seen_rel = set()
             for rel in ext.get("relations", []):
                 if not isinstance(rel, dict):
@@ -214,11 +212,26 @@ def base_rate_control() -> dict:
     # Random type-pair signature control (preserving exact cardinality |S_r| per relation out of 36 pairs)
     all_pairs = [(a, b) for a in TYPES for b in TYPES]
     rand_rates = []
+    rand_counts = []
     for _ in range(1000):
         rmap = {p: set(rng.sample(all_pairs, len(SCHEMA[p]["signatures"]))) for p in pids}
         flagged = [x for x in all_checkable_triples if (x["ht"], x["tt"]) not in rmap[x["pid"]]]
         if flagged:
             rand_rates.append(sum(x["any_err"] for x in flagged) / len(flagged))
+            rand_counts.append(len(flagged))
+
+    # Relation-stratified base rate preserving each PID's observed schema-flagged count
+    by_pid_all = defaultdict(list)
+    by_pid_flg = Counter()
+    for x in all_checkable_triples:
+        by_pid_all[x["pid"]].append(int(x["any_err"]))
+        if x["f_sch"]:
+            by_pid_flg[x["pid"]] += 1
+    pid_strat_num = sum(
+        by_pid_flg[p] * (sum(by_pid_all[p]) / len(by_pid_all[p]))
+        for p in by_pid_flg if by_pid_all[p]
+    )
+    pid_strat_rate = pid_strat_num / len(f_sch) if f_sch else math.nan
 
     # Document-level cluster bootstrap (B=5,000 over the 297 common documents)
     # for schema-only lift over base hyperedge error rate and over unflagged triples
@@ -282,155 +295,178 @@ def base_rate_control() -> dict:
             "permuted_sig_q975": float(np.quantile(perm_rates, 0.975)),
             "permuted_sig_max": float(np.max(perm_rates)),
             "permuted_sig_empirical_p": float(perm_emp_p),
+            "permuted_sig_flagged_q025": float(np.quantile(perm_counts, 0.025)),
+            "permuted_sig_flagged_median": float(np.median(perm_counts)),
+            "permuted_sig_flagged_q975": float(np.quantile(perm_counts, 0.975)),
             "random_sig_mean_error_rate": float(np.mean(rand_rates)),
             "random_sig_q025": float(np.quantile(rand_rates, 0.025)),
             "random_sig_q975": float(np.quantile(rand_rates, 0.975)),
             "random_sig_max": float(np.max(rand_rates)),
             "random_sig_empirical_p": float(rand_emp_p),
+            "random_sig_flagged_q025": float(np.quantile(rand_counts, 0.025)),
+            "random_sig_flagged_median": float(np.median(rand_counts)),
+            "random_sig_flagged_q975": float(np.quantile(rand_counts, 0.975)),
+            "pid_stratified_random_base_rate": float(pid_strat_rate),
         },
         "per_model": per_model_stats,
     }
 
 
 def noncircular_self_consistency(documents: int = 50, samples: int = 5) -> dict:
-    """Compare certificate vs self-consistency on ALL gold-measured emitted errors,
-    and also measure self-consistency false-positive rate on gold-correct items."""
+    """Compare deployable certificate conflict sets vs K=5 self-consistency on ALL
+    gold-measured emitted errors, with strict schema validity on all decodes.
+
+    Primary mode ('per_model'):
+      - Document-isolated hold-out signatures learned strictly from disjoint docs [documents..299].
+      - ALL runtime conflict hyperedges produced by the single-decode certificate (zero gold post-filtering).
+      - Strict unified schema validity on baseline and all K=5 decodes (truncated _finish='length'
+        empty decodes abstain rather than counting as non-recurrences).
+    Sensitivity mode ('empirical_all_runtime'):
+      - Same strict valid documents and ALL runtime conflict hyperedges under full-corpus empirical signatures.
+    Mechanism check ('recurrence_cluster_bootstrap'):
+      - Document-level cluster bootstrap of recurrence rate among empirical checkable validated violations
+        (matching Table V / Fig. 7) on the same strict complete-document sets.
+    """
     docs = DOCS[:documents]
-    rows = []
-    # Also store per-document counts for cluster bootstrap of recurrence rate
-    per_doc_visible = defaultdict(list)  # model -> list of (doc_idx, n_visible, n_stable)
+    holdout_sigs = derive_signatures(range(documents, len(DOCS)))
 
-    for model in RESAMPLE_MODELS:
-        total_err = both_det = cert_only = sc_only = neither = 0
-        runtime_all_cert = runtime_all_cert_only = 0
-        # Also break down by entity_type vs relation_spurious
-        by_cat = defaultdict(Counter)
-        # Also evaluate self-consistency false positives on gold-correct emitted items
-        correct_items_total = correct_items_flagged_sc = 0
-        correct_items_in_cert_he = 0
-        err_items_flagged_sc = 0
-        complete_docs = 0
+    def _eval_mode(sig_table: dict, use_gold_postfilter: bool = False):
+        mode_rows = []
+        per_doc_visible = defaultdict(list)
+        hold_chk = hold_snd = 0
+        for model in RESAMPLE_MODELS:
+            total_err = both_det = cert_only = sc_only = neither = 0
+            by_cat = defaultdict(Counter)
+            correct_items_total = correct_items_flagged_sc = 0
+            correct_items_in_cert_he = 0
+            err_items_flagged_sc = 0
+            complete_docs = 0
+            abstained_docs = []
 
-        for idx, doc in enumerate(docs):
-            base = load(model, idx)
-            decodes = []
-            for k in range(samples):
-                p = Path(ROOT) / "result" / "resample" / safe(model) / f"{idx:04d}_{k}.json"
-                if p.exists():
-                    try:
-                        d = json.loads(p.read_text(encoding="utf-8"))
-                        if d and not d.get("_error"):
-                            decodes.append(d)
-                    except json.JSONDecodeError:
-                        pass
-            if not base or base.get("_error") or len(decodes) != samples:
-                continue
-            complete_docs += 1
-
-            rel_sets = [
-                {relation_key(r) for r in d.get("relations", []) if isinstance(r, dict) and relation_key(r)[1]}
-                for d in decodes
-            ]
-            ent_sets = [entity_type_keys(d) for d in decodes]
-
-            viols, etype = find_violations(base, EMPIRICAL, "empirical")
-            viols, _ = validate_against_gold(viols, etype, doc)
-            # Align with Table V / analyze_resample.py: checkable validated violations
-            sound_viols = [v for v in viols if v["sound"]]
-            cert_items = set().union(*(v["he"] for v in sound_viols)) if sound_viols else set()
-            all_runtime_items = set().union(*(v["he"] for v in viols)) if viols else set()
-
-            audit = gold_error_records(base, doc)
-            errors = audit["errors"]
-            err_item_set = {e["item"] for e in errors}
-
-            doc_vis = doc_stable = 0
-            for e in errors:
-                freq = error_recurrence(e, rel_sets, ent_sets)
-                sc_det = freq < math.ceil(samples / 2)  # < 3/5
-                c_det = e["item"] in cert_items
-                r_det = e["item"] in all_runtime_items
-                runtime_all_cert += int(r_det)
-                runtime_all_cert_only += int(r_det and not sc_det)
-                total_err += 1
-                err_items_flagged_sc += int(sc_det)
-                if c_det:
-                    doc_vis += 1
-                    doc_stable += int(not sc_det)
-                if c_det and sc_det:
-                    both_det += 1
-                    by_cat[e["category"]]["both"] += 1
-                elif c_det and not sc_det:
-                    cert_only += 1
-                    by_cat[e["category"]]["cert_only"] += 1
-                elif not c_det and sc_det:
-                    sc_only += 1
-                    by_cat[e["category"]]["sc_only"] += 1
-                else:
-                    neither += 1
-                    by_cat[e["category"]]["neither"] += 1
-            per_doc_visible[model].append((idx, doc_vis, doc_stable))
-
-            # Gold-correct checkable items: entity types + relations
-            grel = gold_relation_ids(doc)
-            for name, et in etype.items():
-                al = align_gold_entity(name, doc)
-                if al["gold_type"] is not None and al["gold_type"] == et:
-                    correct_items_total += 1
-                    if f"E:{name}" in cert_items:
-                        correct_items_in_cert_he += 1
-                    freq = sum((name, et) in es for es in ent_sets)
-                    if freq < math.ceil(samples / 2):
-                        correct_items_flagged_sc += 1
-            for h, pid, t in emitted_relations(base):
-                ha = align_gold_entity(h, doc)
-                ta = align_gold_entity(t, doc)
-                if not ha["candidate_ids"] or not ta["candidate_ids"]:
+            for idx, doc in enumerate(docs):
+                base = load(model, idx)
+                decodes = []
+                for k in range(samples):
+                    p = Path(ROOT) / "result" / "resample" / safe(model) / f"{idx:04d}_{k}.json"
+                    if p.exists():
+                        try:
+                            d = json.loads(p.read_text(encoding="utf-8"))
+                            if is_valid_extraction(d):
+                                decodes.append(d)
+                        except json.JSONDecodeError:
+                            pass
+                if not is_valid_extraction(base) or len(decodes) != samples:
+                    abstained_docs.append(idx)
                     continue
-                present = any((hi, pid, ti) in grel for hi in ha["candidate_ids"] for ti in ta["candidate_ids"])
-                if present:
-                    correct_items_total += 1
-                    if f"R:{h}|{pid}|{t}" in cert_items:
-                        correct_items_in_cert_he += 1
-                    freq = sum((h, pid, t) in rs for rs in rel_sets)
-                    if freq < math.ceil(samples / 2):
-                        correct_items_flagged_sc += 1
+                complete_docs += 1
 
-        cert_tot = both_det + cert_only
-        sc_tot = both_det + sc_only
-        union_tot = both_det + cert_only + sc_only
-        sc_prec = err_items_flagged_sc / (err_items_flagged_sc + correct_items_flagged_sc) if (err_items_flagged_sc + correct_items_flagged_sc) else math.nan
-        sc_fpr = correct_items_flagged_sc / correct_items_total if correct_items_total else math.nan
+                rel_sets = [
+                    {relation_key(r) for r in d.get("relations", []) if isinstance(r, dict) and relation_key(r)[1]}
+                    for d in decodes
+                ]
+                ent_sets = [entity_type_keys(d) for d in decodes]
 
-        rows.append({
-            "model": model.split("/")[-1],
-            "complete_docs": complete_docs,
-            "total_gold_errors": total_err,
-            "cert_detected": cert_tot,
-            "cert_recall": cert_tot / total_err,
-            "runtime_all_cert_detected": runtime_all_cert,
-            "runtime_all_cert_only": runtime_all_cert_only,
-            "sc_detected": sc_tot,
-            "sc_recall": sc_tot / total_err,
-            "both_detected": both_det,
-            "cert_only": cert_only,
-            "sc_only": sc_only,
-            "neither": neither,
-            "union_detected": union_tot,
-            "union_recall": union_tot / total_err,
-            "cert_gain_over_sc_pp": (union_tot - sc_tot) / total_err * 100.0,
-            "recurrence_among_cert": cert_only / cert_tot if cert_tot else math.nan,
-            "sc_correct_items_total": correct_items_total,
-            "sc_false_positives": correct_items_flagged_sc,
-            "sc_fpr_on_correct": sc_fpr,
-            "sc_precision_on_flagged": sc_prec,
-            "cert_correct_endpoints_in_conflict_sets": correct_items_in_cert_he,
-            "cert_correct_endpoint_share": correct_items_in_cert_he / correct_items_total if correct_items_total else math.nan,
-            "entity_type_breakdown": dict(by_cat["entity_type"]),
-            "relation_spurious_breakdown": dict(by_cat["relation_spurious"]),
-        })
+                viols, etype = find_violations(base, sig_table, "empirical")
+                viols, _ = validate_against_gold(viols, etype, doc)
+                for v in viols:
+                    if v["checkable"]:
+                        hold_chk += 1
+                        hold_snd += int(v["sound"])
+                active_viols = [v for v in viols if v["sound"]] if use_gold_postfilter else viols
+                cert_items = set().union(*(v["he"] for v in active_viols)) if active_viols else set()
 
-    # Cluster bootstrap for recurrence rate among certificate-visible errors
+                audit = gold_error_records(base, doc)
+                errors = audit["errors"]
+
+                doc_vis = doc_stable = 0
+                for e in errors:
+                    freq = error_recurrence(e, rel_sets, ent_sets)
+                    sc_det = freq < math.ceil(samples / 2)  # < 3/5
+                    c_det = e["item"] in cert_items
+                    total_err += 1
+                    err_items_flagged_sc += int(sc_det)
+                    if c_det:
+                        doc_vis += 1
+                        doc_stable += int(not sc_det)
+                    if c_det and sc_det:
+                        both_det += 1
+                        by_cat[e["category"]]["both"] += 1
+                    elif c_det and not sc_det:
+                        cert_only += 1
+                        by_cat[e["category"]]["cert_only"] += 1
+                    elif not c_det and sc_det:
+                        sc_only += 1
+                        by_cat[e["category"]]["sc_only"] += 1
+                    else:
+                        neither += 1
+                        by_cat[e["category"]]["neither"] += 1
+                per_doc_visible[model].append((idx, doc_vis, doc_stable))
+
+                # Gold-correct checkable items: entity types + relations
+                grel = gold_relation_ids(doc)
+                for name, et in etype.items():
+                    al = align_gold_entity(name, doc)
+                    if al["gold_type"] is not None and al["gold_type"] == et:
+                        correct_items_total += 1
+                        if f"E:{name}" in cert_items:
+                            correct_items_in_cert_he += 1
+                        freq = sum((name, et) in es for es in ent_sets)
+                        if freq < math.ceil(samples / 2):
+                            correct_items_flagged_sc += 1
+                for h, pid, t in emitted_relations(base):
+                    ha = align_gold_entity(h, doc)
+                    ta = align_gold_entity(t, doc)
+                    if not ha["candidate_ids"] or not ta["candidate_ids"]:
+                        continue
+                    present = any((hi, pid, ti) in grel for hi in ha["candidate_ids"] for ti in ta["candidate_ids"])
+                    if present:
+                        correct_items_total += 1
+                        if f"R:{h}|{pid}|{t}" in cert_items:
+                            correct_items_in_cert_he += 1
+                        freq = sum((h, pid, t) in rs for rs in rel_sets)
+                        if freq < math.ceil(samples / 2):
+                            correct_items_flagged_sc += 1
+
+            cert_tot = both_det + cert_only
+            sc_tot = both_det + sc_only
+            union_tot = both_det + cert_only + sc_only
+            sc_prec = err_items_flagged_sc / (err_items_flagged_sc + correct_items_flagged_sc) if (err_items_flagged_sc + correct_items_flagged_sc) else math.nan
+            sc_fpr = correct_items_flagged_sc / correct_items_total if correct_items_total else math.nan
+
+            mode_rows.append({
+                "model": model.split("/")[-1],
+                "complete_docs": complete_docs,
+                "abstained_docs": abstained_docs,
+                "total_gold_errors": total_err,
+                "cert_implicated": cert_tot,
+                "cert_detected": cert_tot,  # alias for downstream compatibility
+                "cert_recall": cert_tot / total_err,
+                "sc_detected": sc_tot,
+                "sc_recall": sc_tot / total_err,
+                "both_detected": both_det,
+                "cert_only": cert_only,
+                "sc_only": sc_only,
+                "neither": neither,
+                "union_detected": union_tot,
+                "union_recall": union_tot / total_err,
+                "cert_gain_over_sc_pp": (union_tot - sc_tot) / total_err * 100.0,
+                "recurrence_among_cert": cert_only / cert_tot if cert_tot else math.nan,
+                "sc_correct_items_total": correct_items_total,
+                "sc_false_positives": correct_items_flagged_sc,
+                "sc_fpr_on_correct": sc_fpr,
+                "sc_precision_on_flagged": sc_prec,
+                "cert_correct_items_in_conflict_sets": correct_items_in_cert_he,
+                "cert_correct_item_share": correct_items_in_cert_he / correct_items_total if correct_items_total else math.nan,
+                "entity_type_breakdown": dict(by_cat["entity_type"]),
+                "relation_spurious_breakdown": dict(by_cat["relation_spurious"]),
+            })
+        return mode_rows, per_doc_visible, {"checkable": hold_chk, "validated": hold_snd, "rate": hold_snd / hold_chk if hold_chk else math.nan}
+
+    holdout_rows, _, holdout_val = _eval_mode(holdout_sigs, use_gold_postfilter=False)
+    emp_runtime_rows, _, _ = _eval_mode(EMPIRICAL, use_gold_postfilter=False)
+    emp_mech_rows, per_doc_visible, _ = _eval_mode(EMPIRICAL, use_gold_postfilter=True)
+
+    # Cluster bootstrap for recurrence rate among Table V mechanism-check errors
     rng = np.random.default_rng(20261207)
     boot_rec = {}
     for model, doc_list in per_doc_visible.items():
@@ -444,10 +480,18 @@ def noncircular_self_consistency(documents: int = 50, samples: int = 5) -> dict:
             if v_sum > 0:
                 rates.append(arr_s[idx_s].sum() / v_sum)
         boot_rec[model.split("/")[-1]] = {
+            "complete_docs": n,
             "point": float(arr_s.sum() / arr_v.sum()),
             "cluster_boot_ci95": [float(np.quantile(rates, 0.025)), float(np.quantile(rates, 0.975))],
         }
-    return {"per_model": rows, "recurrence_cluster_bootstrap": boot_rec}
+    return {
+        "primary_protocol": "holdout_docs_50_299_all_runtime_conflicts_strict_valid_decodes",
+        "holdout_prefix_validation": holdout_val,
+        "per_model": holdout_rows,
+        "empirical_all_runtime_sensitivity": emp_runtime_rows,
+        "empirical_validated_mechanism": emp_mech_rows,
+        "recurrence_cluster_bootstrap": boot_rec,
+    }
 
 
 def partial_spearman(x: np.ndarray, y: np.ndarray, z: np.ndarray) -> tuple[float, float]:
@@ -772,6 +816,43 @@ def accounting_diagnostics() -> dict:
             if raw_n != uniq_n:
                 dup_records.append({"model": MODEL_LABEL[m], "doc_index": i, "raw": raw_n, "unique": uniq_n, "diff": raw_n - uniq_n})
 
+    # 5. Schema abstention & ambiguous-entity-name abstention + permutation-invariance test
+    abstention_summary = {}
+    perm_invariance_ok = True
+    for m in [q7, *MODELS, glm]:
+        valid_c = invalid_c = ambig_docs_c = ambig_names_c = abstained_rels_c = 0
+        for i in range(len(DOCS)):
+            ext = load(m, i)
+            if ext is None:
+                continue
+            if not is_valid_extraction(ext):
+                invalid_c += 1
+                continue
+            valid_c += 1
+            _, amb = extract_entity_types(ext)
+            if amb:
+                ambig_docs_c += 1
+                ambig_names_c += len(amb)
+                abstained_rels_c += sum(
+                    1 for rel in ext.get("relations", [])
+                    if isinstance(rel, dict)
+                    and NAME2PID.get(rel.get("relation"))
+                    and (norm(rel.get("head")) in amb or norm(rel.get("tail")) in amb)
+                )
+            # Verify entity-order invariance explicitly
+            v_fwd, _ = find_violations(ext, EMPIRICAL, "empirical")
+            ext_rev = dict(ext, entities=list(reversed(ext["entities"])))
+            v_rev, _ = find_violations(ext_rev, EMPIRICAL, "empirical")
+            if maximum_disjoint_lower_bound([x["he"] for x in v_fwd]) != maximum_disjoint_lower_bound([x["he"] for x in v_rev]):
+                perm_invariance_ok = False
+        abstention_summary[m.split("/")[-1]] = {
+            "valid": valid_c,
+            "schema_abstained": invalid_c,
+            "ambiguous_name_docs": ambig_docs_c,
+            "ambiguous_entity_names": ambig_names_c,
+            "abstained_ambiguous_relations": abstained_rels_c,
+        }
+
     return {
         "qwen7b_present_count": len(present),
         "qwen7b_absent_count": len(absent),
@@ -787,6 +868,10 @@ def accounting_diagnostics() -> dict:
             "diff": tot_raw - tot_uniq,
             "affected_doc_model_pairs": len(dup_records),
             "details": dup_records,
+        },
+        "abstention_and_invariance": {
+            "entity_order_invariance_passed": perm_invariance_ok,
+            "per_model": abstention_summary,
         },
     }
 

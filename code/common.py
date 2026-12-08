@@ -40,6 +40,44 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+def is_valid_extraction(ext):
+    """Unified declared-schema validity predicate shared by all evaluations and audit_output.py.
+
+    Requires a non-error, non-truncated JSON object containing both 'entities' and
+    'relations' arrays, with at least one valid typed entity or emitted relation.
+    """
+    if not isinstance(ext, dict) or ext.get("_error") or ext.get("_finish") == "length":
+        return False
+    entities = ext.get("entities")
+    relations = ext.get("relations")
+    if not isinstance(entities, list) or not isinstance(relations, list):
+        return False
+    has_valid_entity = any(
+        isinstance(e, dict) and e.get("type") in TYPES and e.get("name")
+        for e in entities
+    )
+    return bool(has_valid_entity or relations)
+
+
+def extract_entity_types(ext):
+    """Order-invariant entity-name to type mapping.
+
+    Returns (unique_types, ambiguous_types) where unique_types maps normalized names
+    assigned exactly one valid type, and ambiguous_types maps normalized names that
+    received multiple conflicting valid types in the same extraction (for which
+    name-only relations cannot uniquely bind an endpoint declaration and must abstain).
+    """
+    observed = {}
+    for entity in ext.get("entities", []):
+        if isinstance(entity, dict) and entity.get("type") in TYPES and entity.get("name"):
+            name = norm(entity["name"])
+            if name:
+                observed.setdefault(name, set()).add(entity["type"])
+    unique_types = {name: next(iter(types)) for name, types in observed.items() if len(types) == 1}
+    ambiguous_types = {name: sorted(types) for name, types in observed.items() if len(types) > 1}
+    return unique_types, ambiguous_types
+
+
 def doc_text(d):
     return " ".join(" ".join(s) for s in d["sents"])
 
@@ -138,13 +176,7 @@ def gold_error_records(ext, d):
     """
     from collections import Counter
 
-    entity_types = {
-        norm(entity["name"]): entity["type"]
-        for entity in ext.get("entities", [])
-        if isinstance(entity, dict)
-        and entity.get("type") in TYPES
-        and entity.get("name")
-    }
+    entity_types, ambiguous_types = extract_entity_types(ext)
     alignments = {name: align_gold_entity(name, d) for name in entity_types}
     alignment_counts = Counter(alignment["status"] for alignment in alignments.values())
     errors = []
@@ -202,9 +234,13 @@ def gold_error_records(ext, d):
 
 
 def find_violations(ext, sigs, constraint="empirical"):
-    """Relation-signature violations, each as a hyperedge {E:h, E:t, R:h|r|t}."""
-    etype = {norm(e["name"]): e["type"] for e in ext.get("entities", [])
-             if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")}
+    """Relation-signature violations, each as a hyperedge {E:h, E:t, R:h|r|t}.
+
+    Entity typing is order-invariant: any normalized entity name emitted with
+    multiple conflicting types abstains from relation-endpoint type binding so
+    that entity-list permutations never alter the certificate.
+    """
+    etype, _ = extract_entity_types(ext)
     out = []
     for rel in ext.get("relations", []):
         if not isinstance(rel, dict):

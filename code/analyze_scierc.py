@@ -12,7 +12,7 @@ from pathlib import Path
 from scipy.stats import beta
 
 from common import ROOT
-from scierc_common import derive_signatures, load_split, validate
+from scierc_common import derive_signatures, is_valid_scierc_extraction, load_split, validate
 
 
 def parse_args() -> argparse.Namespace:
@@ -53,9 +53,7 @@ def main() -> None:
                 continue
             available += 1
             extraction = json.loads(path.read_text(encoding="utf-8"))
-            is_valid = not extraction.get("_error") and bool(
-                extraction.get("entities") or extraction.get("relations")
-            )
+            is_valid = is_valid_scierc_extraction(extraction)
             valid += int(is_valid)
             if not is_valid:
                 continue

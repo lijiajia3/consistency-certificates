@@ -16,8 +16,10 @@ from common import (
     NAME2PID,
     REL_NAME,
     ROOT,
+    extract_entity_types,
     find_violations,
     gold_error_records,
+    is_valid_extraction,
     norm,
     validate_against_gold,
 )
@@ -64,12 +66,9 @@ def relation_key(relation: dict):
 
 
 def entity_type_keys(extraction: dict) -> set[tuple[str, str]]:
-    """Return normalized (entity name, emitted type) pairs for one decode."""
-    return {
-        (norm(entity.get("name")), entity.get("type"))
-        for entity in extraction.get("entities", [])
-        if isinstance(entity, dict) and entity.get("name") and entity.get("type")
-    }
+    """Return order-invariant normalized (entity name, emitted type) pairs for one decode."""
+    unique_types, _ = extract_entity_types(extraction)
+    return set(unique_types.items())
 
 
 def error_recurrence(error: dict, relation_sets: list[set], entity_type_sets: list[set]) -> int:
@@ -109,8 +108,8 @@ def analyze_model(model: str, documents: int, samples: int) -> tuple[dict, list[
             load(Path(ROOT) / "result" / "resample" / safe(model) / f"{index:04d}_{sample}.json")
             for sample in range(samples)
         ]
-        valid_decodes = [decode for decode in decodes if decode and not decode.get("_error")]
-        if not baseline or baseline.get("_error") or len(valid_decodes) != samples:
+        valid_decodes = [decode for decode in decodes if is_valid_extraction(decode)]
+        if not is_valid_extraction(baseline) or len(valid_decodes) != samples:
             missing_samples += samples - len(valid_decodes)
             continue
         complete_documents += 1
@@ -180,11 +179,19 @@ def main() -> None:
         summary, rows = analyze_model(model, args.documents, args.samples)
         summaries.append(summary)
         relation_rows.extend(rows)
-        if args.require_complete and summary["complete_documents"] != args.documents:
-            raise SystemExit(
-                f"Incomplete resample cache for {model}: "
-                f"{summary['complete_documents']}/{args.documents} complete documents"
-            )
+        if args.require_complete:
+            # Verify all requested cache files exist on disk; truncated runtime decodes
+            # (e.g., _finish='length') are abstained cleanly rather than counted as missing files.
+            expected_files = [
+                Path(ROOT) / "result" / "resample" / safe(model) / f"{idx:04d}_{s}.json"
+                for idx in range(args.documents)
+                for s in range(args.samples)
+            ]
+            missing_files = [p for p in expected_files if not p.exists()]
+            if missing_files:
+                raise SystemExit(
+                    f"Missing resample cache files for {model}: {len(missing_files)} missing"
+                )
 
     output_dir = Path(ROOT) / "result" / "revision"
     output_dir.mkdir(parents=True, exist_ok=True)

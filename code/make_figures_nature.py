@@ -43,14 +43,7 @@ def generate(g):
 
     def fullset_valid_rate(m):
         indices = cached_indices(m)
-        ok = 0
-        for i in indices:
-            ext = load(m, i)
-            if ext is None or ext.get("_error"):
-                continue
-            ents = [e for e in ext.get("entities", [])
-                    if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-            ok += bool(ents or ext.get("relations"))
+        ok = sum(1 for i in indices if g["is_valid_extraction"](load(m, i)))
         return ok / len(indices) * 100 if indices else np.nan
 
     valid_rate = [fullset_valid_rate(m) for m in MODELS]
@@ -123,8 +116,8 @@ def generate(g):
     ax.set_xticks([97, 98, 99, 100])
     ax.text(
         0, -0.28,
-        "Definitional 0/340 false positives: one-sided 95% upper bound 0.88%",
-        transform=ax.transAxes, ha="left", va="top", fontsize=5.2, color=C["n"],
+        "Definitional 0/340 checkable disagreements (working binomial 95% upper bound 0.88%)",
+        transform=ax.transAxes, ha="left", va="top", fontsize=5.0, color=C["n"],
     )
     clean(ax); save(fig, "F3_soundness")
 
@@ -173,8 +166,8 @@ def generate(g):
     fig, ax = plt.subplots(figsize=(3.5, 2.25)); y = np.arange(len(VALID))
     detectable = [p(D[m]["det"], D[m]["dett"]) * 100 for m in VALID]
     invisible = [100 - d for d in detectable]
-    ax.barh(y, detectable, height=.5, color=C["fire"], label="Certifiable")
-    ax.barh(y, invisible, left=detectable, height=.5, color=C["pale"], label="Invisible")
+    ax.barh(y, detectable, height=.5, color=C["fire"], label="Implicated in conflicts")
+    ax.barh(y, invisible, left=detectable, height=.5, color=C["pale"], label="Unflagged (invisible)")
     for i, d in enumerate(detectable):
         ax.text(d / 2, i, f"{d:.0f}%", ha="center", va="center", fontsize=6.1,
                 color="white")
@@ -277,7 +270,7 @@ def generate(g):
     truth = [D[m]["true"] for m in VALID]
     for i in range(len(VALID)):
         ax.plot([bound[i], truth[i]], [i, i], color="#B9B9B9", lw=1.0, zorder=1)
-    ax.scatter(bound, y, s=24, color=C["fire"], label="Certified floor", zorder=2)
+    ax.scatter(bound, y, s=24, color=C["fire"], label="Runtime lower bound", zorder=2)
     ax.scatter(truth, y, s=24, facecolors="white", edgecolors=C["error"],
                linewidths=.9, label="Gold-measured errors", zorder=2)
     for i in range(len(VALID)):
@@ -306,6 +299,6 @@ def generate(g):
         ax.text(value + max(vals)*.018, yi, f"{value:,}", va="center", fontsize=6.2,
                 color=C["ink"])
     ax.set_yticks(y); ax.set_yticklabels(names)
-    ax.set_xlabel("Certified violations across four models")
+    ax.set_xlabel("Raw empirical conflict records (4 models)")
     ax.set_xlim(0, max(vals) * 1.14)
     clean(ax); save(fig, "F11_perrelation")

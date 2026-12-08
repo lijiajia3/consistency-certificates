@@ -13,10 +13,14 @@ from pathlib import Path
 from typing import Any
 
 from common import (
+    NAME2PID,
     ROOT,
     disjoint_lower_bound,
+    extract_entity_types,
     find_functional_violations,
     find_violations,
+    is_valid_extraction,
+    norm,
 )
 
 
@@ -71,6 +75,11 @@ def validate_extraction(extraction: Any) -> dict[str, Any]:
     for key in ("entities", "relations"):
         if key not in extraction or not isinstance(extraction[key], list):
             raise SystemExit(f"The extraction must contain a '{key}' array.")
+    if not is_valid_extraction(extraction):
+        raise SystemExit(
+            "Structural abstention: extraction is truncated, errored, or contains "
+            "no valid typed entities or relations under the declared schema."
+        )
     return extraction
 
 
@@ -135,6 +144,15 @@ def audit(extraction: dict[str, Any], selected: str) -> dict[str, Any]:
             "are not validated hard constraints for Re-DocRED"
         )
 
+    _, ambiguous_entities = extract_entity_types(extraction)
+    abstained_ambiguous_relations = sum(
+        1
+        for rel in extraction.get("relations", [])
+        if isinstance(rel, dict)
+        and NAME2PID.get(rel.get("relation"))
+        and (norm(rel.get("head")) in ambiguous_entities or norm(rel.get("tail")) in ambiguous_entities)
+    )
+
     exploratory_count = sum(
         count for family, count in counts.items() if family in exploratory_families
     )
@@ -146,6 +164,8 @@ def audit(extraction: dict[str, Any], selected: str) -> dict[str, Any]:
         "certified_constraint_families": list(certified_families),
         "exploratory_constraint_families": list(exploratory_families),
         "exploratory_warning_count": exploratory_count,
+        "ambiguous_entity_names": ambiguous_entities,
+        "abstained_ambiguous_relations": abstained_ambiguous_relations,
         "constraint_validity_required": True,
         "gold_used": False,
         "violations": violations,

@@ -46,16 +46,16 @@ z
    </g>
    <g id="patch_4">
     <path d="M 31.376719 62.052019 
-L 79.023636 62.052019 
-L 79.023636 78.252019 
+L 78.667753 62.052019 
+L 78.667753 78.252019 
 L 31.376719 78.252019 
 z
 " clip-path="url(#pe8c3639cd1)" style="fill: #0072b2"/>
    </g>
    <g id="patch_5">
     <path d="M 31.376719 94.452019 
-L 78.467956 94.452019 
-L 78.467956 110.652019 
+L 78.313614 94.452019 
+L 78.313614 110.652019 
 L 31.376719 110.652019 
 z
 " clip-path="url(#pe8c3639cd1)" style="fill: #0072b2"/>
@@ -77,18 +77,18 @@ z
 " clip-path="url(#pe8c3639cd1)" style="fill: #ececec"/>
    </g>
    <g id="patch_8">
-    <path d="M 79.023636 62.052019 
+    <path d="M 78.667753 62.052019 
 L 226.676719 62.052019 
 L 226.676719 78.252019 
-L 79.023636 78.252019 
+L 78.667753 78.252019 
 z
 " clip-path="url(#pe8c3639cd1)" style="fill: #ececec"/>
    </g>
    <g id="patch_9">
-    <path d="M 78.467956 94.452019 
+    <path d="M 78.313614 94.452019 
 L 226.676719 94.452019 
 L 226.676719 110.652019 
-L 78.467956 110.652019 
+L 78.313614 110.652019 
 z
 " clip-path="url(#pe8c3639cd1)" style="fill: #ececec"/>
    </g>
@@ -234,16 +234,16 @@ L 226.676719 148.722019
     <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7a7a7a" x="153.262986" y="39.435237" transform="rotate(-0 153.262986 39.435237)">75%</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="55.200177" y="71.835237" transform="rotate(-0 55.200177 71.835237)">24%</text>
+    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="55.022236" y="71.835237" transform="rotate(-0 55.022236 71.835237)">24%</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7a7a7a" x="152.850177" y="71.835237" transform="rotate(-0 152.850177 71.835237)">76%</text>
+    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7a7a7a" x="152.672236" y="71.835237" transform="rotate(-0 152.672236 71.835237)">76%</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="54.922337" y="104.235237" transform="rotate(-0 54.922337 104.235237)">24%</text>
+    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="54.845166" y="104.235237" transform="rotate(-0 54.845166 104.235237)">24%</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7a7a7a" x="152.572337" y="104.235237" transform="rotate(-0 152.572337 104.235237)">76%</text>
+    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7a7a7a" x="152.495166" y="104.235237" transform="rotate(-0 152.495166 104.235237)">76%</text>
    </g>
    <g id="text_18">
     <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="56.011285" y="136.635238" transform="rotate(-0 56.011285 136.635238)">25%</text>
@@ -253,26 +253,26 @@ L 226.676719 148.722019
    </g>
    <g id="legend_1">
     <g id="patch_13">
-     <path d="M 78.972234 14.507016 
-L 88.422234 14.507016 
-L 88.422234 10.097016 
-L 78.972234 10.097016 
+     <path d="M 41.104805 14.507016 
+L 50.554805 14.507016 
+L 50.554805 10.097016 
+L 41.104805 10.097016 
 z
 " style="fill: #0072b2"/>
     </g>
     <g id="text_20">
-     <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; text-anchor: start" x="93.462234" y="14.507016" transform="rotate(-0 93.462234 14.507016)">Certifiable</text>
+     <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; text-anchor: start" x="55.594805" y="14.507016" transform="rotate(-0 55.594805 14.507016)">Implicated in conflicts</text>
     </g>
     <g id="patch_14">
-     <path d="M 138.602719 14.507016 
-L 148.052719 14.507016 
-L 148.052719 10.097016 
-L 138.602719 10.097016 
+     <path d="M 137.353055 14.507016 
+L 146.803055 14.507016 
+L 146.803055 10.097016 
+L 137.353055 10.097016 
 z
 " style="fill: #ececec"/>
     </g>
     <g id="text_21">
-     <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; text-anchor: start" x="153.092719" y="14.507016" transform="rotate(-0 153.092719 14.507016)">Invisible</text>
+     <text style="font-size: 6.3px; font-family: 'DejaVu Sans'; text-anchor: start" x="151.843055" y="14.507016" transform="rotate(-0 151.843055 14.507016)">Unflagged (invisible)</text>
     </g>
    </g>
   </g>

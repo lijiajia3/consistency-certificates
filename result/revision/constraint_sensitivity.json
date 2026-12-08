@@ -1,23 +1,23 @@
 {
   "holdout": {
     "affected_documents": 38,
-    "bound": 1418,
+    "bound": 1416,
     "documents": 1197,
-    "filtered_bound": 1379,
+    "filtered_bound": 1377,
     "repeated_unsafe_edges": 55
   },
   "in_source": {
     "affected_documents": 0,
-    "bound": 1163,
+    "bound": 1161,
     "documents": 1188,
-    "filtered_bound": 1163,
+    "filtered_bound": 1161,
     "repeated_unsafe_edges": 0
   },
   "schema_only": {
     "affected_documents": 78,
-    "bound": 1325,
+    "bound": 1322,
     "documents": 1197,
-    "filtered_bound": 1241,
+    "filtered_bound": 1238,
     "repeated_unsafe_edges": 78
   }
 }

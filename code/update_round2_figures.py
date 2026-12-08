@@ -53,7 +53,7 @@ def make_f8() -> None:
     c_none = "#E0E0E0"
 
     h = 0.58
-    ax.barh(y, cert_only, height=h, color=c_cert, label="Certificate only (1 decode)")
+    ax.barh(y, cert_only, height=h, color=c_cert, label="Cert. conflict set only (1 decode)")
     ax.barh(y, both, left=cert_only, height=h, color=c_both, label="Both methods")
     ax.barh(y, sc_only, left=cert_only + both, height=h, color=c_sc, label="Self-consistency only (K=5)")
     ax.barh(y, neither, left=cert_only + both + sc_only, height=h, color=c_none, label="Neither")
@@ -71,8 +71,8 @@ def make_f8() -> None:
     ax.set_yticklabels(labels)
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
-    ax.set_xlabel("% of all gold-measured emitted errors (50 documents)")
-    ax.set_title("Non-circular error detection: certificate vs. K=5 self-consistency", loc="left", fontsize=9.2)
+    ax.set_xlabel("% of gold-measured emitted errors (50 docs; GLM-4-32B: 45 complete)")
+    ax.set_title("Deployable hold-out certificate vs. K=5 self-consistency", loc="left", fontsize=9.0)
     ax.legend(fontsize=7.2, ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.22), frameon=False)
     save(fig, "F8_complementary")
 
@@ -147,20 +147,26 @@ def make_f1():
     png_path = FIG / "F1_concept.png"
     draw_figure1.draw(svg_path)
     inkscape = draw_figure1.find_inkscape(None)
+    exported = False
     if inkscape and Path(inkscape).exists():
         env = os.environ.copy()
+        env.setdefault("HOME", "/tmp")
         env.setdefault("XDG_CONFIG_HOME", "/tmp/ink_cfg")
         env.setdefault("XDG_CACHE_HOME", "/tmp/ink_cache")
-        subprocess.run([
-            inkscape, str(svg_path), "--export-area-page", "--export-text-to-path",
-            f"--export-filename={pdf_path}",
-        ], check=True, env=env)
-        subprocess.run([
-            inkscape, str(svg_path), "--export-area-page", f"--export-dpi={draw_figure1.DPI}",
-            "--export-background=#FFFFFF", "--export-background-opacity=1",
-            f"--export-filename={png_path}",
-        ], check=True, env=env)
-    else:
+        try:
+            subprocess.run([
+                inkscape, str(svg_path), "--export-area-page", "--export-text-to-path",
+                f"--export-filename={pdf_path}",
+            ], check=True, env=env, timeout=25)
+            subprocess.run([
+                inkscape, str(svg_path), "--export-area-page", f"--export-dpi={draw_figure1.DPI}",
+                "--export-background=#FFFFFF", "--export-background-opacity=1",
+                f"--export-filename={png_path}",
+            ], check=True, env=env, timeout=25)
+            exported = True
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError):
+            exported = False
+    if not exported:
         import cairosvg
         cairosvg.svg2pdf(url=str(svg_path), write_to=str(pdf_path))
         cairosvg.svg2png(url=str(svg_path), write_to=str(png_path), dpi=300)

@@ -4,7 +4,7 @@ plus top-10 recall. Does the certificate order documents for review by error loa
 import json, os
 import numpy as np
 from scipy.stats import spearmanr
-from common import find_violations, disjoint_lower_bound, validate_against_gold, gold_error_records, TYPES, NAME2PID, ROOT
+from common import find_violations, disjoint_lower_bound, validate_against_gold, gold_error_records, is_valid_extraction, TYPES, NAME2PID, ROOT
 
 MODELS = ["Qwen/Qwen2.5-14B-Instruct", "Qwen/Qwen2.5-32B-Instruct", "Qwen/Qwen2.5-72B-Instruct", "deepseek-ai/DeepSeek-V3"]
 DOCS = json.load(open(os.path.join(ROOT, "data", "redocred_dev_300.json")))
@@ -29,7 +29,7 @@ for m in MODELS:
             ext = json.load(open(p))
         except Exception:
             continue
-        if ext.get("_error"):
+        if not is_valid_extraction(ext):
             continue
         viols, etype = find_violations(ext, SIGS, "empirical")
         viols, _ = validate_against_gold(viols, etype, DOCS[i])

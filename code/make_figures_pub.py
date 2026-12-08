@@ -8,8 +8,8 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from common import (find_violations, find_functional_violations, disjoint_lower_bound,
-                    validate_against_gold, gold_error_records, TYPES, norm, NAME2PID, REL_NAME,
-                    fuzzy_gtype, ROOT)
+                    validate_against_gold, gold_error_records, is_valid_extraction,
+                    TYPES, norm, NAME2PID, REL_NAME, fuzzy_gtype, ROOT)
 from analyze_resample import analyze_model as analyze_recurrence
 
 plt.rcParams.update({
@@ -106,11 +106,7 @@ def true_items(ext, d):
 
 
 def _has_valid_output(i, m):
-    ext = load(m, i)
-    if ext is None or ext.get("_error"):
-        return False
-    ents = [e for e in ext.get("entities", []) if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-    return bool(ents or ext.get("relations"))
+    return is_valid_extraction(load(m, i))
 
 COMMON = [i for i in range(len(DOCS)) if all(_has_valid_output(i, m) for m in VALID)]
 print("common docs (4 valid) =", len(COMMON))
@@ -127,10 +123,7 @@ def collect():
         for i in idxs:
             ext = load(m, i)
             R["n"] += 1
-            if ext is None or ext.get("_error"):
-                continue
-            ents = [e for e in ext.get("entities", []) if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-            if not ents and not ext.get("relations"):
+            if not is_valid_extraction(ext):
                 continue
             R["valid"] += 1
             R["rels"] += len([r for r in ext.get("relations", []) if isinstance(r, dict)])
@@ -320,11 +313,7 @@ def _fullset_valid(m):
     ok = 0
     indices = cached_indices(m)
     for i in indices:
-        ext = load(m, i)
-        if ext is None or ext.get("_error"):
-            continue
-        ents = [e for e in ext.get("entities", []) if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-        if ents or ext.get("relations"):
+        if is_valid_extraction(load(m, i)):
             ok += 1
     return ok, len(indices)
 
@@ -364,7 +353,7 @@ rc = []
 for m in VALID:
     for i in COMMON:
         ext = load(m, i)
-        if not ext or ext.get("_error"):
+        if not is_valid_extraction(ext):
             continue
         nrel = len([r for r in ext.get("relations", []) if isinstance(r, dict) and NAME2PID.get(r.get("relation"))])
         vs, et = find_violations(ext, SIGS, "empirical"); vs, _ = validate_against_gold(vs, et, DOCS[i])

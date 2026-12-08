@@ -3,7 +3,7 @@
 import json, os
 from certificate import hypergraph_stats
 from common import (find_violations, disjoint_lower_bound, validate_against_gold,
-                    gold_error_records, NAME2PID, norm, TYPES, ROOT)
+                    gold_error_records, is_valid_extraction, NAME2PID, norm, TYPES, ROOT)
 
 DOCS = json.load(open(os.path.join(ROOT, "data", "redocred_dev_300.json")))
 SIGS = json.load(open(os.path.join(ROOT, "data", "relations.json")))
@@ -32,10 +32,7 @@ for i in range(len(DOCS)):
     if ext is None:
         continue
     n += 1
-    if ext.get("_error"):
-        continue
-    ents = [e for e in ext.get("entities", []) if isinstance(e, dict) and e.get("type") in TYPES and e.get("name")]
-    if not ents and not ext.get("relations"):
+    if not is_valid_extraction(ext):
         continue
     valid += 1
     relation_total += len({

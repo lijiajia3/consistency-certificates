@@ -8,7 +8,7 @@ exactly as reported in the manuscript.
 """
 import json, os
 from common import (find_violations, disjoint_lower_bound, validate_against_gold,
-                    gold_error_records, TYPES, ROOT)
+                    gold_error_records, is_valid_extraction, TYPES, ROOT)
 
 MODELS = ["Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-14B-Instruct", "Qwen/Qwen2.5-32B-Instruct",
           "Qwen/Qwen2.5-72B-Instruct", "deepseek-ai/DeepSeek-V3"]
@@ -39,17 +39,8 @@ def cached_indices(m):
 
 
 def valid_output(ext):
-    """Whether a cache entry contains a usable structured extraction."""
-    if ext is None or ext.get("_error"):
-        return False
-    entities = [
-        entity
-        for entity in ext.get("entities", [])
-        if isinstance(entity, dict)
-        and entity.get("type") in TYPES
-        and entity.get("name")
-    ]
-    return bool(entities or ext.get("relations"))
+    """Whether a cache entry passes the unified declared-schema validity predicate."""
+    return is_valid_extraction(ext)
 
 
 COMMON = [

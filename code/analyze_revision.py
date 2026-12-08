@@ -31,6 +31,7 @@ from common import (
     find_violations,
     gold_error_records,
     gold_relation_ids,
+    is_valid_extraction,
     norm,
     validate_against_gold,
 )
@@ -112,13 +113,7 @@ def load(model: str, index: int):
 
 
 def valid_output(extraction) -> bool:
-    if extraction is None or extraction.get("_error"):
-        return False
-    entities = [
-        entity for entity in extraction.get("entities", [])
-        if isinstance(entity, dict) and entity.get("name") and entity.get("type") in TYPES
-    ]
-    return bool(entities or extraction.get("relations"))
+    return is_valid_extraction(extraction)
 
 
 COMMON = [

@@ -16,7 +16,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 14,Foix (river),0014.json,True,cached_unusable,True,False
 15,Eivind Bolle,0015.json,True,cached_unusable,True,False
 16,Henrik Angell,0016.json,True,cached_error,True,False
-17,Carey Business School,0017.json,True,valid,True,True
+17,Carey Business School,0017.json,True,cached_unusable,True,False
 18,Lehmann Bernheimer,0018.json,True,cached_error,True,False
 19,Railroad Revival Tour,0019.json,True,cached_unusable,True,False
 20,Australia–Chile Free Trade Agreement,0020.json,True,cached_unusable,True,False
@@ -33,7 +33,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 31,List of Prime Ministers of Thailand,0031.json,True,cached_unusable,True,False
 32,Rogaland County Municipality,0032.json,True,cached_error,True,False
 33,Kyoto Imperial Palace,0033.json,True,cached_error,True,False
-34,The Yorkshire Post,0034.json,True,valid,True,True
+34,The Yorkshire Post,0034.json,True,cached_unusable,True,False
 35,Won-yong,0035.json,True,cached_unusable,True,False
 36,Ramada (shelter),0036.json,True,cached_error,True,False
 37,Björn von der Esch,0037.json,True,cached_error,True,False
@@ -45,7 +45,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 43,Cry for Help,0043.json,True,cached_error,True,False
 44,Surreal (song),0044.json,True,cached_unusable,True,False
 45,Between Five and Seven,0045.json,True,cached_error,True,False
-46,List of Square Enix video games,0046.json,True,valid,True,True
+46,List of Square Enix video games,0046.json,True,cached_unusable,True,False
 47,Velocifero,0047.json,True,cached_unusable,True,False
 48,Zakhary Lyapunov,0048.json,True,cached_unusable,True,False
 49,Kriegers Flak,0049.json,True,cached_error,True,False
@@ -57,7 +57,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 55,Philippine Commission,0055.json,True,cached_error,True,False
 56,Chopin and his Europe,0056.json,True,cached_unusable,True,False
 57,Gujranwala,0057.json,True,cached_error,True,False
-58,Beibu Gulf Economic Rim,0058.json,True,valid,True,True
+58,Beibu Gulf Economic Rim,0058.json,True,cached_unusable,True,False
 59,Luis Roche,0059.json,True,cached_error,True,False
 60,Nikos Aliagas,0060.json,True,cached_unusable,True,False
 61,List of Property Brothers episodes,0061.json,True,cached_unusable,True,False
@@ -81,7 +81,7 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 79,Your Disco Needs You,0079.json,True,cached_unusable,True,False
 80,Outline of South Sudan,0080.json,True,cached_error,True,False
 81,Liverpool Neurological Infectious Diseases Course,0081.json,True,cached_error,True,False
-82,Breakout (video game),0082.json,True,valid,True,True
+82,Breakout (video game),0082.json,True,cached_unusable,True,False
 83,Winnebago War,0083.json,True,cached_error,True,False
 84,Schizoanalysis,0084.json,True,cached_unusable,True,False
 85,Paul Beliën,0085.json,True,valid,True,True
@@ -154,13 +154,13 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 152,Perpetual virginity of Mary,0152.json,True,cached_unusable,True,False
 153,Rachel Proctor,0153.json,True,cached_unusable,True,False
 154,Die Haut,0154.json,True,cached_unusable,True,False
-155,Mehmet Çetingöz,0155.json,True,valid,True,True
+155,Mehmet Çetingöz,0155.json,True,cached_unusable,True,False
 156,Extreme Makeover: Home Edition,0156.json,True,cached_error,True,False
 157,George Prévost,0157.json,True,cached_error,True,False
 158,"Tire, İzmir",0158.json,True,cached_unusable,True,False
 159,Oecophora bractella,0159.json,True,cached_unusable,True,False
 160,U.S. European Command State Partnership Program,0160.json,True,cached_unusable,True,False
-161,The Swingle Singers,0161.json,True,valid,True,True
+161,The Swingle Singers,0161.json,True,cached_unusable,True,False
 162,Pete Ham,0162.json,True,cached_error,True,False
 163,Beijing Ducks,0163.json,True,cached_error,True,False
 164,Hope Town,0164.json,True,cached_unusable,True,False
@@ -239,18 +239,18 @@ document_index,title,cache_file,cache_present,output_status,included_in_valid_ra
 237,Carl Dix,0237.json,True,cached_unusable,True,False
 238,US Airways Group,0238.json,True,cached_unusable,True,False
 239,Jerry Steiner,0239.json,True,cached_error,True,False
-240,Joan Burton,0240.json,True,valid,True,True
+240,Joan Burton,0240.json,True,cached_unusable,True,False
 241,How to Save a Life (Grey's Anatomy),0241.json,True,cached_error,True,False
 242,Lappeenranta,0242.json,True,cached_error,True,False
 243,James P. Maher,0243.json,True,cached_error,True,False
 244,"Statue of Jan Smuts, Parliament Square",,False,absent,False,False
 245,Panama during World War II,,False,absent,False,False
-246,Arthur Percival,0246.json,True,valid,True,True
+246,Arthur Percival,0246.json,True,cached_unusable,True,False
 247,Holden New Zealand,,False,absent,False,False
-248,Piton des Neiges,0248.json,True,valid,True,True
+248,Piton des Neiges,0248.json,True,cached_unusable,True,False
 249,Irish experiment,,False,absent,False,False
 250,Bookbinder soup,,False,absent,False,False
-251,"Durán, Ecuador",0251.json,True,valid,True,True
+251,"Durán, Ecuador",0251.json,True,cached_unusable,True,False
 252,Argentine heavy metal,,False,absent,False,False
 253,Guarenas Cathedral,,False,absent,False,False
 254,"Foots Creek, Oregon",,False,absent,False,False

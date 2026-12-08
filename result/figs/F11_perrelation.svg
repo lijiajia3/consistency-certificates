@@ -54,8 +54,8 @@ z
    </g>
    <g id="patch_5">
     <path d="M 54.983906 79.15492 
-L 115.989041 79.15492 
-L 115.989041 65.52908 
+L 115.571198 79.15492 
+L 115.571198 65.52908 
 L 54.983906 65.52908 
 z
 " clip-path="url(#pcd3e2adaae)" style="fill: #6aaed6"/>
@@ -133,7 +133,7 @@ L 0 2.5
      </g>
     </g>
     <g id="text_6">
-     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="152.633906" y="156.593688" transform="rotate(-0 152.633906 156.593688)">Certified violations across four models</text>
+     <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: middle" x="152.633906" y="156.593688" transform="rotate(-0 152.633906 156.593688)">Raw empirical conflict records (4 models)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -215,7 +215,7 @@ L 250.283906 137.484
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222222" x="109.253406" y="100.256352" transform="rotate(-0 109.253406 100.256352)">245</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222222" x="119.072725" y="74.052813" transform="rotate(-0 119.072725 74.052813)">292</text>
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222222" x="118.654882" y="74.052813" transform="rotate(-0 118.654882 74.052813)">290</text>
    </g>
    <g id="text_15">
     <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #222222" x="140.800581" y="47.849273" transform="rotate(-0 140.800581 47.849273)">396</text>

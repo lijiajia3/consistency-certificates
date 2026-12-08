@@ -39,8 +39,8 @@ z
    <g id="patch_3">
     <path d="M 38.62321 137.484 
 L 58.210075 137.484 
-L 58.210075 50.254158 
-L 38.62321 50.254158 
+L 58.210075 53.369509 
+L 38.62321 53.369509 
 z
 " clip-path="url(#pd8786931d8)" style="fill: #a7a9ac"/>
    </g>
@@ -63,8 +63,8 @@ z
    <g id="patch_6">
     <path d="M 133.398364 137.484 
 L 152.985229 137.484 
-L 152.985229 109.445836 
-L 133.398364 109.445836 
+L 152.985229 115.676539 
+L 133.398364 115.676539 
 z
 " clip-path="url(#pd8786931d8)" style="fill: #d55e00"/>
    </g>
@@ -79,8 +79,8 @@ z
    <g id="patch_8">
     <path d="M 196.5818 137.484 
 L 216.168665 137.484 
-L 216.168665 115.676539 
-L 196.5818 115.676539 
+L 216.168665 121.907242 
+L 196.5818 121.907242 
 z
 " clip-path="url(#pd8786931d8)" style="fill: #d55e00"/>
    </g>
@@ -272,7 +272,7 @@ L 225.045938 137.484
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_18">
-    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #d55e00" x="174.783514" y="18.92556" transform="rotate(-0 174.783514 18.92556)">28/102 (95% CI 19.1–37.2%)</text>
+    <text style="font-size: 6.1px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #d55e00" x="174.783514" y="18.92556" transform="rotate(-0 174.783514 18.92556)">24/97 (95% CI 16.5–34.5%)</text>
    </g>
   </g>
  </g>

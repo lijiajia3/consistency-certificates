@@ -144,14 +144,32 @@ def derive_signatures(docs: list[dict]) -> dict[str, set[tuple[str, str]]]:
     return dict(signatures)
 
 
+def extract_scierc_entity_types(extraction: dict) -> tuple[dict[str, str], dict[str, list[str]]]:
+    observed: dict[str, set[str]] = defaultdict(set)
+    for entity in extraction.get("entities", []):
+        if isinstance(entity, dict) and entity.get("name") and entity.get("type") in SCIERC_TYPES:
+            name = norm(entity.get("name"))
+            if name:
+                observed[name].add(entity.get("type"))
+    unique_types = {name: next(iter(types)) for name, types in observed.items() if len(types) == 1}
+    ambiguous = {name: sorted(types) for name, types in observed.items() if len(types) > 1}
+    return unique_types, ambiguous
+
+
+def is_valid_scierc_extraction(extraction) -> bool:
+    if not isinstance(extraction, dict) or extraction.get("_error") or extraction.get("_finish") == "length":
+        return False
+    if not isinstance(extraction.get("entities"), list) or not isinstance(extraction.get("relations"), list):
+        return False
+    has_valid_entity = any(
+        isinstance(e, dict) and e.get("name") and e.get("type") in SCIERC_TYPES
+        for e in extraction["entities"]
+    )
+    return bool(has_valid_entity or extraction["relations"])
+
+
 def find_violations(extraction: dict, signatures: dict[str, set[tuple[str, str]]]):
-    entity_types = {
-        norm(entity.get("name")): entity.get("type")
-        for entity in extraction.get("entities", [])
-        if isinstance(entity, dict)
-        and entity.get("name")
-        and entity.get("type") in SCIERC_TYPES
-    }
+    entity_types, _ = extract_scierc_entity_types(extraction)
     violations = []
     for relation in extraction.get("relations", []):
         if not isinstance(relation, dict):
