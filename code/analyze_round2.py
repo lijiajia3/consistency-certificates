@@ -1121,11 +1121,74 @@ def audit_supplement_diagnostics(rows: list[dict]) -> dict:
         "max": max(glm_bounds),
     }
 
+    # 5. Table IV 50/45-doc cluster-bootstrap 95% CIs (5,000 resamples)
+    rng_t4 = np.random.default_rng(42)
+    t4_cis = {}
+    for model in RESAMPLE_MODELS:
+        per_doc_t4 = []
+        for idx, doc in enumerate(docs50):
+            b = load(model, idx)
+            decodes = []
+            for kk in range(5):
+                p = Path(ROOT) / "result" / "resample" / safe(model) / f"{idx:04d}_{kk}.json"
+                if p.exists():
+                    try:
+                        dd = json.loads(p.read_text(encoding="utf-8"))
+                        if is_valid_extraction(dd):
+                            decodes.append(dd)
+                    except json.JSONDecodeError:
+                        pass
+            if not is_valid_extraction(b) or len(decodes) != 5:
+                continue
+            rel_sets = [{relation_key(r) for r in d.get("relations", []) if isinstance(r, dict) and relation_key(r)[1]} for d in decodes]
+            ent_sets = [entity_type_keys(d) for d in decodes]
+            v, etype = find_violations(b, holdout_sigs, "empirical")
+            cert_items = set().union(*(x["he"] for x in v)) if v else set()
+            d_err = d_co = d_corr = d_corr_sc = d_corr_cert = 0
+            for e in gold_error_records(b, doc)["errors"]:
+                freq = error_recurrence(e, rel_sets, ent_sets)
+                d_err += 1
+                if (e["item"] in cert_items) and (freq < 3):
+                    d_co += 1
+            grel = gold_relation_ids(doc)
+            for name, et in etype.items():
+                al = align_gold_entity(name, doc)
+                if al["gold_type"] is not None and al["gold_type"] == et:
+                    d_corr += 1
+                    if f"E:{name}" in cert_items:
+                        d_corr_cert += 1
+                    if sum((name, et) in es for es in ent_sets) < 3:
+                        d_corr_sc += 1
+            for h, pid, t in emitted_relations(b):
+                ha, ta = align_gold_entity(h, doc), align_gold_entity(t, doc)
+                if not ha["candidate_ids"] or not ta["candidate_ids"]:
+                    continue
+                if any((hi, pid, ti) in grel for hi in ha["candidate_ids"] for ti in ta["candidate_ids"]):
+                    d_corr += 1
+                    if f"R:{h}|{pid}|{t}" in cert_items:
+                        d_corr_cert += 1
+                    if sum((h, pid, t) in rs for rs in rel_sets) < 3:
+                        d_corr_sc += 1
+            per_doc_t4.append((d_err, d_co, d_corr, d_corr_sc, d_corr_cert))
+        arr = np.array(per_doc_t4, dtype=float)
+        idx_b = rng_t4.integers(0, len(arr), size=(5000, len(arr)))
+        sums = arr[idx_b].sum(axis=1)
+        co_pp = 100.0 * sums[:, 1] / sums[:, 0]
+        sc_fpr = 100.0 * sums[:, 3] / sums[:, 2]
+        cert_co = 100.0 * sums[:, 4] / sums[:, 2]
+        t4_cis[model.split("/")[-1]] = {
+            "n_docs": int(len(arr)),
+            "cert_only_pp_ci95": [float(np.quantile(co_pp, 0.025)), float(np.quantile(co_pp, 0.975))],
+            "sc_fpr_pct_ci95": [float(np.quantile(sc_fpr, 0.025)), float(np.quantile(sc_fpr, 0.975))],
+            "cert_coimpl_pct_ci95": [float(np.quantile(cert_co, 0.025)), float(np.quantile(cert_co, 0.975))],
+        }
+
     return {
         "signature_source_comparison": sig_comp,
         "within_volume_stratum_triage": strat_triage,
         "sc_threshold_sensitivity": sc_sweep,
         "bound_distribution": bound_dist,
+        "table4_cluster_bootstrap_95": t4_cis,
     }
 
 

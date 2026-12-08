@@ -162,10 +162,10 @@
           "neither": 31
         },
         "relation_spurious_breakdown": {
-          "cert_only": 17,
-          "sc_only": 237,
           "both": 127,
-          "neither": 91
+          "sc_only": 237,
+          "neither": 91,
+          "cert_only": 17
         }
       },
       {
@@ -237,8 +237,8 @@
         },
         "relation_spurious_breakdown": {
           "neither": 142,
-          "both": 92,
           "sc_only": 239,
+          "both": 92,
           "cert_only": 52
         }
       },
@@ -274,8 +274,8 @@
         },
         "relation_spurious_breakdown": {
           "cert_only": 53,
-          "both": 83,
           "neither": 156,
+          "both": 83,
           "sc_only": 159
         }
       },
@@ -318,8 +318,8 @@
         "relation_spurious_breakdown": {
           "sc_only": 213,
           "both": 122,
-          "cert_only": 36,
-          "neither": 71
+          "neither": 71,
+          "cert_only": 36
         }
       }
     ],
@@ -355,10 +355,10 @@
           "neither": 32
         },
         "relation_spurious_breakdown": {
-          "cert_only": 16,
-          "sc_only": 245,
           "both": 119,
-          "neither": 92
+          "sc_only": 245,
+          "neither": 92,
+          "cert_only": 16
         }
       },
       {
@@ -430,8 +430,8 @@
         },
         "relation_spurious_breakdown": {
           "neither": 145,
-          "both": 90,
           "sc_only": 241,
+          "both": 90,
           "cert_only": 49
         }
       },
@@ -467,8 +467,8 @@
         },
         "relation_spurious_breakdown": {
           "cert_only": 53,
-          "both": 76,
           "neither": 156,
+          "both": 76,
           "sc_only": 166
         }
       },
@@ -511,8 +511,8 @@
         "relation_spurious_breakdown": {
           "sc_only": 218,
           "both": 117,
-          "cert_only": 34,
-          "neither": 73
+          "neither": 73,
+          "cert_only": 34
         }
       }
     ],
@@ -548,10 +548,10 @@
           "neither": 32
         },
         "relation_spurious_breakdown": {
-          "cert_only": 16,
-          "sc_only": 245,
           "both": 119,
-          "neither": 92
+          "sc_only": 245,
+          "neither": 92,
+          "cert_only": 16
         }
       },
       {
@@ -623,8 +623,8 @@
         },
         "relation_spurious_breakdown": {
           "neither": 145,
-          "both": 87,
           "sc_only": 244,
+          "both": 87,
           "cert_only": 49
         }
       },
@@ -660,8 +660,8 @@
         },
         "relation_spurious_breakdown": {
           "cert_only": 52,
-          "both": 74,
           "neither": 157,
+          "both": 74,
           "sc_only": 168
         }
       },
@@ -704,8 +704,8 @@
         "relation_spurious_breakdown": {
           "sc_only": 220,
           "both": 115,
-          "cert_only": 34,
-          "neither": 73
+          "neither": 73,
+          "cert_only": 34
         }
       }
     ],
@@ -2442,6 +2442,83 @@
         "b_ge3": 41,
         "b_ge3_pct": 13.7123745819398,
         "max": 6
+      }
+    },
+    "table4_cluster_bootstrap_95": {
+      "Qwen2.5-14B-Instruct": {
+        "n_docs": 50,
+        "cert_only_pp_ci95": [
+          18.863939232409383,
+          30.97880434782608
+        ],
+        "sc_fpr_pct_ci95": [
+          13.61373356351431,
+          21.072043152076066
+        ],
+        "cert_coimpl_pct_ci95": [
+          17.418527286547672,
+          28.15244777010855
+        ]
+      },
+      "Qwen2.5-32B-Instruct": {
+        "n_docs": 50,
+        "cert_only_pp_ci95": [
+          12.871234908300957,
+          24.66466239894335
+        ],
+        "sc_fpr_pct_ci95": [
+          12.063049936290712,
+          20.283604833651292
+        ],
+        "cert_coimpl_pct_ci95": [
+          11.515757795206733,
+          18.74339788732394
+        ]
+      },
+      "Qwen2.5-72B-Instruct": {
+        "n_docs": 50,
+        "cert_only_pp_ci95": [
+          11.786340090197918,
+          20.270479457785957
+        ],
+        "sc_fpr_pct_ci95": [
+          8.734931326650386,
+          14.230649637898706
+        ],
+        "cert_coimpl_pct_ci95": [
+          14.659419556545036,
+          22.246459558159817
+        ]
+      },
+      "DeepSeek-V3": {
+        "n_docs": 50,
+        "cert_only_pp_ci95": [
+          11.264822134387352,
+          20.895586832676
+        ],
+        "sc_fpr_pct_ci95": [
+          5.020379721643893,
+          9.378483737872262
+        ],
+        "cert_coimpl_pct_ci95": [
+          13.486550485255693,
+          21.659538716361403
+        ]
+      },
+      "GLM-4-32B-0414": {
+        "n_docs": 45,
+        "cert_only_pp_ci95": [
+          17.13208741010525,
+          31.141423239258188
+        ],
+        "sc_fpr_pct_ci95": [
+          13.120862483032264,
+          22.03043098427489
+        ],
+        "cert_coimpl_pct_ci95": [
+          14.867984328351826,
+          26.37631045799249
+        ]
       }
     }
   }
