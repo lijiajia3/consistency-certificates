@@ -4,7 +4,7 @@
 
 This repository contains the code, cached model outputs, and analysis scripts behind the paper
 *"Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints for Black-Box Large
-Language Model Information Extraction"* (IEEE Access, under review). Every number in the paper is
+Language Model Information Extraction"* (*IEEE Access*, accepted for publication, 2026; Early Access forthcoming). Every number in the paper is
 reproducible offline from the cached data; no API key is needed to reproduce the results.
 
 **Public code:** [github.com/lijiajia3/consistency-certificates](https://github.com/lijiajia3/consistency-certificates)
@@ -272,7 +272,7 @@ author-facing submission files are kept outside this public code-and-data reposi
   author  = {Guo, Dongdong and Li, Jiaxuan},
   journal = {IEEE Access},
   year    = {2026},
-  note    = {Under review}
+  note    = {Accepted for publication; Early Access forthcoming}
 }
 ```
 
