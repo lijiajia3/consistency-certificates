@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints for Black-Box Large Language Model Information Extraction"
+message: "If you use this code, cached outputs, or methodology, please cite the IEEE Access article below."
+type: software
+authors:
+  - family-names: Guo
+    given-names: Dongdong
+    affiliation: "College of Information Engineering, Shanxi College of Applied Science and Technology"
+  - family-names: Li
+    given-names: Jiaxuan
+    orcid: "https://orcid.org/0009-0005-0494-5698"
+    affiliation: "College of Information Engineering, Shanxi College of Applied Science and Technology"
+repository-code: "https://github.com/lijiajia3/consistency-certificates"
+url: "https://doi.org/10.1109/ACCESS.2026.3768365"
+abstract: >-
+  Deterministic single-decode consistency certificates for auditing black-box
+  document-level large language model information extraction without gold labels,
+  model internals, or resampling. Hard schema and type-signature violations form
+  a conflict hypergraph whose maximum vertex-disjoint hyperedge packing yields a
+  conditional gold-free error lower bound.
+keywords:
+  - large-language-models
+  - information-extraction
+  - relation-extraction
+  - black-box-audit
+  - gold-free-evaluation
+  - consistency-certificates
+  - constraint-satisfaction
+  - hallucination-detection
+  - knowledge-graph
+  - self-consistency
+  - uncertainty-quantification
+  - ieee-access
+license: MIT
+preferred-citation:
+  type: article
+  title: "Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints for Black-Box Large Language Model Information Extraction"
+  authors:
+    - family-names: Guo
+      given-names: Dongdong
+    - family-names: Li
+      given-names: Jiaxuan
+      orcid: "https://orcid.org/0009-0005-0494-5698"
+  journal: "IEEE Access"
+  year: 2026
+  doi: "10.1109/ACCESS.2026.3768365"
