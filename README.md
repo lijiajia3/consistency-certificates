@@ -1,13 +1,34 @@
 # Consistency Certificates
 
+[![IEEE Access 2026](https://img.shields.io/badge/IEEE%20Access-2026-00629B.svg)](https://doi.org/10.1109/ACCESS.2026.3768365)
+[![IEEE Xplore](https://img.shields.io/badge/IEEE%20Xplore-11868065-00629B.svg)](https://ieeexplore.ieee.org/document/11868065/)
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2FACCESS.2026.3768365-blue.svg)](https://doi.org/10.1109/ACCESS.2026.3768365)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Offline Reproducible](https://img.shields.io/badge/Offline%20Reproducible-17%2F17%20checks-brightgreen.svg)](#reproduce)
+
 **Gold-free error lower bounds for black-box large language model information extraction, conditional on valid constraints.**
 
-This repository contains the code, cached model outputs, and analysis scripts behind the paper
-*"Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints for Black-Box Large
-Language Model Information Extraction"* (*IEEE Access*, 2026, DOI: [10.1109/ACCESS.2026.3768365](https://doi.org/10.1109/ACCESS.2026.3768365)). Every number in the paper is
-reproducible offline from the cached data; no API key is needed to reproduce the results.
+Official code, cached black-box LLM extractions, and offline reproduction pipeline for the *IEEE Access* (2026) Open Access paper:
 
-**Paper (IEEE Access):** [doi.org/10.1109/ACCESS.2026.3768365](https://doi.org/10.1109/ACCESS.2026.3768365) · **Public code:** [github.com/lijiajia3/consistency-certificates](https://github.com/lijiajia3/consistency-certificates)
+> **Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints for Black-Box Large Language Model Information Extraction**  
+> Dongdong Guo and Jiaxuan Li — *IEEE Access*, 2026  
+> **DOI:** [10.1109/ACCESS.2026.3768365](https://doi.org/10.1109/ACCESS.2026.3768365) · **IEEE Xplore:** [ieeexplore.ieee.org/document/11868065](https://ieeexplore.ieee.org/document/11868065/) · **Code:** [github.com/lijiajia3/consistency-certificates](https://github.com/lijiajia3/consistency-certificates) · **[How to Cite](#citation)**
+
+Every table, confidence interval, and figure in the paper reproduces offline from the released cached extractions (`python3 code/reproduce_all.py`, 17/17 checks passing); no API key is required.
+
+### 30-second Quickstart
+
+```bash
+git clone https://github.com/lijiajia3/consistency-certificates.git
+cd consistency-certificates
+pip install -r requirements.txt
+
+# 1. Audit any single black-box JSON extraction (no gold labels, no API call)
+python3 code/audit_output.py result/extractions/deepseek-ai__DeepSeek-V3/0000.json
+
+# 2. Reproduce every number, control, bootstrap CI, and figure offline (17/17 checks)
+python3 code/reproduce_all.py
+```
 
 A *consistency certificate* audits a black-box extractor's own output. When the output violates a
 hard type-signature constraint (for example, a `date-of-birth` relation whose head is not a person),
@@ -51,11 +72,12 @@ disjoint hyperedge packing turns the resulting violations into a conditional, go
 | Cross-architecture control (GLM-4-32B) | checkable disagreements | **0 / 1,079** over **299 / 300** valid documents (doc 68 abstains; detectable **31.75%**) |
 | Four primary models | exact runtime bound total (= exact transversal) | **1,161** (273 + 246 + 345 + 297 across all 1,188 doc–model pairs) |
 | Cross-architecture control (GLM-4-32B) | exact runtime bound total | **393** over 299 valid documents (1,132 unique hyperedges) |
-| Firing rate (empirical signatures) | documents with a non-zero bound | **66–73%** |
-| Implicated error class | share of gold-verifiable emitted errors in conflicts | **24.0–25.2%** |
-| Deployable hold-out certificate vs. $K=5$ SC (50-doc prefix; GLM 45 complete) | additional errors implicated by 1-decode conflict sets | **+5.6 to +14.6 pp** (14B +6.1, 32B +5.6, 72B +12.3, DeepSeek +14.6, GLM +9.9; SC FPR 7.1–17.4%, Cert co-impl. 15.2–22.5%) |
+| Firing rate & bound distribution (empirical) | non-zero bound / multi-error bound ($b \ge 2$) | **66–73%** firing (GLM 78%); **$b \ge 2$ on 12.8–32.4%** of docs (max 5–6) |
+| Signature-source comparison (Table VII, 297 docs) | firing / mean bound / detectable gold errors | Empirical **69.2% / 0.98 / 24.6%**; zero-corpus schema-only **74.9% / 1.10 / 28.4%** (98.6% val); definitional (4 active rels) **19.9% / 0.21 / 3.1%** (340/340) |
+| Deployable hold-out certificate vs. $K=5$ SC (50-doc prefix; GLM 45 complete) | structural complement (errors recurring $\ge 3/5$ where $<3/5$ SC is blind) | **+5.6 to +14.6 pp** (14B +6.1 [4.0–8.3], 32B +5.6 [3.0–8.8], 72B +12.3 [8.3–16.8], DeepSeek +14.6 [10.0–19.6], GLM +9.9 [7.0–13.1]; `<4/5` +3.9–11.7 pp; `<5/5` +1.2–5.0 pp) |
+| Volume-stratified triage (297 docs, 4 models) | bound vs. random within relation-volume quartiles | **+1.10 / +0.97 / +0.71** errors/doc at $k \in \{25, 50, 100\}$ (while global volume-only leads raw-count ranking) |
 | Five-model empirical mechanism check | stable implicated errors recurring $\ge 3/5$ | **19.6–50.6%** (14B 19.6%, 32B 24.7% [24/97], 72B 44.2%, DeepSeek 50.6%, GLM 29.7% [45 docs]) |
-| Weak-model cliff | Qwen2.5-7B unified valid structured output | **2 / 247 cached outputs = 0.8%** |
+| Weak-model cliff | Qwen2.5-7B unified valid structured output | **2 / 247 cached outputs = 0.8%** (111 `JSONDecodeError`, zero HTTP/transport errors) |
 
 ![Valid-output rate, certificate firing rate, and gold validation across the model-capability gradient](result/figs/F2_gradient.png)
 
@@ -73,7 +95,7 @@ emitted errors.*
 Evaluation runs on **297 Re-DocRED documents** on which all four usable extractors produce valid
 structured output under the unified declared-schema parser (`is_valid_extraction` in `code/common.py`, shared identically by `code/audit_output.py` and all evaluation scripts). Both the CLI and all scripts abstain on malformed/truncated outputs and on relations touching entity names emitted with multiple conflicting types (8 entity-name instances across 8 document–model pairs spanning 4 distinct documents; entity-order reversal verified invariant across all 1,498 valid Re-DocRED document–model pairs and all 150 SciERC documents). DeepSeek-V3 was re-queried over the full 300-document dev split (299 valid outputs, one truncated empty).
 
-The Qwen2.5-7B release contains 247 cache entries: 2 valid outputs (0.8%), 111 explicit error records,
+The Qwen2.5-7B release contains 247 cache entries: 2 valid outputs (0.8%), 111 `JSONDecodeError` parse errors (zero HTTP/transport errors),
 109 length-truncated empty records, 23 missing or malformed arrays, and 2 outputs with both arrays present but no valid typed entities or recognized relation objects. The remaining 53 planned indices (in 244–299, with indices 246, 248, and 251 still present) have no
 cache file and are excluded from the valid-output denominator. Their status is recorded in
 `result/revision/qwen7b_output_accounting.csv`. Across the four primary models, 2,764 empirical
@@ -265,14 +287,22 @@ author-facing submission files are kept outside this public code-and-data reposi
 
 ## Citation
 
+If you use this code, cached benchmark outputs, or consistency-certificate audit framework in your research, please cite our *IEEE Access* paper (also available via GitHub's **"Cite this repository"** button from [`CITATION.cff`](CITATION.cff)):
+
+**IEEE format:**
+> D. Guo and J. Li, "Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints for Black-Box Large Language Model Information Extraction," *IEEE Access*, Early Access, 2026, doi: [10.1109/ACCESS.2026.3768365](https://doi.org/10.1109/ACCESS.2026.3768365).
+
+**BibTeX:**
 ```bibtex
 @article{guo2026consistency,
-  title   = {Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints
-             for Black-Box Large Language Model Information Extraction},
-  author  = {Guo, Dongdong and Li, Jiaxuan},
-  journal = {IEEE Access},
-  year    = {2026},
-  doi     = {10.1109/ACCESS.2026.3768365}
+  title     = {Consistency Certificates: Gold-Free Error Bounds Under Valid Constraints
+               for Black-Box Large Language Model Information Extraction},
+  author    = {Guo, Dongdong and Li, Jiaxuan},
+  journal   = {IEEE Access},
+  publisher = {IEEE},
+  year      = {2026},
+  doi       = {10.1109/ACCESS.2026.3768365},
+  url       = {https://ieeexplore.ieee.org/document/11868065/}
 }
 ```
 
